@@ -4,6 +4,7 @@ import { FaEye } from "react-icons/fa";
 import "./login.css";
 import { Link, useNavigate } from "react-router-dom";
 import { loginCall } from "../api/services";
+import toast from "react-hot-toast";
 
 const CertiqasLogin = () => {
   const [email, setEmail] = useState("");
@@ -19,9 +20,11 @@ const CertiqasLogin = () => {
     try {
       const data = await loginCall({ email, password });
       localStorage.setItem("token", data?.token);
+      toast.success("Login successful! Welcome back.");
       navigate("/AddProperty");
     } catch (err) {
       console.error(err);
+      toast.error(err.message || "Login failed. Please check your credentials.");
     } finally {
       setLoading(false);
     }
