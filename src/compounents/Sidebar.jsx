@@ -52,6 +52,15 @@ export default function Sidebar({ open, setOpen }) {
           Broker Management
         </button>
       </Link>
+      <Link to="/AdminManagement">
+        <button
+          className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${
+            isActive("/AdminManagement") ? "bg-[#002D59]" : "bg-transparent"
+          }`}
+        >
+          Admin Management
+        </button>
+      </Link>
     </div>
   );
 }

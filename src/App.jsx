@@ -7,6 +7,7 @@ import BrokerManagement from "./Pages/BrokerManagement";
 import ProtectedRoute from "./compounents/ProtectedRoute";
 import NotFound from "./Pages/NotFound";
 import { Toaster } from "react-hot-toast";
+import AdminManagement from "./Pages/AdminManagement";
 
 function App() {
   return (
@@ -42,6 +43,7 @@ function App() {
           <Route path="/AddProperty" element={<ProtectedRoute>  <AddProperty /> </ProtectedRoute>} />
           <Route path="/MintedPropertiy" element={<ProtectedRoute> <MintedPropertiy /> </ProtectedRoute>} />
           <Route path="/BrokerManagement" element={<ProtectedRoute>  <BrokerManagement /> </ProtectedRoute>} />
+          <Route path="/AdminManagement" element={<ProtectedRoute>  <AdminManagement /> </ProtectedRoute>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
