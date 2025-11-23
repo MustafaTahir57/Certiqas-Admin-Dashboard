@@ -6,10 +6,36 @@ import MintedPropertiy from "./Pages/MintedPropertiy";
 import BrokerManagement from "./Pages/BrokerManagement";
 import ProtectedRoute from "./compounents/ProtectedRoute";
 import NotFound from "./Pages/NotFound";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
     <>
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 3000,
+          style: {
+            background: '#191919',
+            color: '#fff',
+            border: '1px solid #2f2f2f',
+            borderRadius: '8px',
+            padding: '16px',
+          },
+          success: {
+            iconTheme: {
+              primary: '#05C168',
+              secondary: '#191919',
+            },
+          },
+          error: {
+            iconTheme: {
+              primary: '#AA2B2B',
+              secondary: '#191919',
+            },
+          },
+        }}
+      />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<CertiqasLogin />} />
