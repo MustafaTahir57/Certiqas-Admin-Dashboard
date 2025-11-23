@@ -1,54 +1,62 @@
+import { useState, useEffect } from "react";
+import { getAllAdmins , deleteAdmin } from "../api/services";
+import toast from "react-hot-toast";
 export default function AdminList() {
-    
-  const Admin = [
-    {
-      name: "John",
-      email: "john@gmail.com",
-      contact: "+91 45 6789 87",
-      property: "Sydney Villa",
-    },
-    {
-      name: "John",
-      email: "john@gmail.com",
-      contact: "+91 45 6789 87",
-      property: "Sydney Villa",
-    },
-    {
-      name: "John",
-      email: "john@gmail.com",
-      contact: "+91 45 6789 87",
-      property: "Sydney Villa",
-    },
-  ];
+  const [admin, setAdmin] = useState([]);
+
+  useEffect(() => {
+    const fetchAdmins = async () => {
+      try {
+        const data = await getAllAdmins();
+        setAdmin(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchAdmins();
+  }, []);
+
+  const handleDelete = async (id) => {
+    try {
+      await deleteAdmin(id);
+      toast.success("Admin Deleted!");
+      setAdmin((prev) => prev.filter((a) => a._id !== id));
+    } catch (err) {
+      console.error(err);
+      toast.error(err.message || "Failed to delete the admin");
+    }
+  };
 
   return (
     <div className="flex justify-center items-center w-full  ">
       <div className="w-full max-w-6xl bg-[#191919] p-6 rounded-xl shadow-xl overflow-x-auto">
         <h1 className="text-xl mb-6 font-medium text-white">Admin List</h1>
 
-        <table className="w-full text-left text-gray-300 border-collapse"style={{fontSize:"14px"}}>
+        <table
+          className="w-full text-left text-gray-300 border-collapse"
+          style={{ fontSize: "14px" }}
+        >
           {/* Table Header */}
           <thead>
             <tr className="bg-[#1c1c1c]">
               <th className="p-4">Name</th>
               <th className="p-4">Email</th>
-              <th className="p-4">Contact</th>
-              <th className="p-4">Assigned Property</th>
+              <th className="p-4">Role</th>
               <th className="p-4 text-center">Actions</th>
             </tr>
           </thead>
 
           {/* Table Body */}
           <tbody>
-            {Admin.map((b, i) => (
+            {admin.map((b, i) => (
               <tr
                 key={i}
                 className="border-b border-gray-800 hover:bg-[#151515]"
               >
                 <td className="p-4">{b.name}</td>
                 <td className="p-4">{b.email}</td>
-                <td className="p-4">{b.contact}</td>
-                <td className="p-4">{b.property}</td>
+                <td className="p-4">{b.role}</td>
 
                 <td className="p-4 flex gap-3 justify-center">
                   <button
@@ -61,6 +69,7 @@ export default function AdminList() {
                   <button
                     className="px-4 py-2 border border-[#AA2B2B] textdelet rounded-md hover:bg-[#AA2B2B] hover:text-white transition"
                     style={{ fontSize: "14px" }}
+                    onClick={() => handleDelete(b._id)}
                   >
                     Delete
                   </button>
