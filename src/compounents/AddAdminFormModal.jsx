@@ -1,17 +1,37 @@
 
-import { FiCopy } from "react-icons/fi";
 import { useState } from "react";
+import { createAdminCall } from "../api/services";
+import toast from "react-hot-toast";
+
 export default function AddAdminForm({ isOpen, onClose }) {
   if (!isOpen) return null;
-  const [code, setCode] = useState("3462");
+  
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: ""
+  });
+  const [isLoading, setIsLoading] = useState(false);
 
-  const generateCode = () => {
-    const newCode = Math.floor(1000 + Math.random() * 9000).toString();
-    setCode(newCode);
-  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    if (!formData.name.trim() || !formData.email.trim() || !formData.password.trim()) {
+      toast.error("All fields are required");
+      return;
+    }
 
-  const copyCode = () => {
-    navigator.clipboard.writeText(code);
+    setIsLoading(true);
+    try {
+      await createAdminCall(formData);
+      toast.success("Admin created successfully");
+      setFormData({ name: "", email: "", password: "" });
+      onClose();
+    } catch (error) {
+      toast.error(error.message || "Failed to create admin");
+    } finally {
+      setIsLoading(false);
+    }
   };
   return (
     <div
@@ -32,61 +52,52 @@ export default function AddAdminForm({ isOpen, onClose }) {
           Add New Admin
         </h2> */}
 
-        {/* --- Broker Name --- */}
-        <div className="mb-6">
-          <label className="block mb-2 text-gray-300 ">Admin Name</label>
-          <input
-            type="text"
-            placeholder="John Snow"
-            className="w-full bg-[#191919] border border-[#2f2f2f] text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-600"
-          />
-        </div>
+        <form onSubmit={handleSubmit}>
+          {/* --- Admin Name --- */}
+          <div className="mb-6">
+            <label className="block mb-2 text-gray-300">Admin Name</label>
+            <input
+              type="text"
+              placeholder="John Snow"
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              className="w-full bg-[#191919] border border-[#2f2f2f] text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-600"
+            />
+          </div>
 
-        {/* --- Email --- */}
-        <div className="mb-6">
-          <label className="block mb-2 text-gray-300 ">Admin Email</label>
-          <input
-            type="email"
-            placeholder="abc@gmail.com"
-            className="w-full bg-[#191919] border border-[#2f2f2f] text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-600"
-          />
-        </div>
+          {/* --- Email --- */}
+          <div className="mb-6">
+            <label className="block mb-2 text-gray-300">Admin Email</label>
+            <input
+              type="email"
+              placeholder="abc@gmail.com"
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              className="w-full bg-[#191919] border border-[#2f2f2f] text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-600"
+            />
+          </div>
 
-        <div className="text-white mt-6">
-      <h2 className="text-sm mb-3">Access Code</h2>
+          {/* --- Password --- */}
+          <div className="mb-6">
+            <label className="block mb-2 text-gray-300">Password</label>
+            <input
+              type="password"
+              placeholder="Enter password"
+              value={formData.password}
+              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+              className="w-full bg-[#191919] border border-[#2f2f2f] text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-600"
+            />
+          </div>
 
-      <div className="flex items-center gap-4">
-
-        {/* Code Box */}
-        <div className="flex items-center justify-between 
-                        w-36 px-4 py-3 bg-[#191919] 
-                        border border-[#262626] rounded-md">
-          <span className="text-lg">{code}</span>
-
-          <FiCopy
-            className="cursor-pointer text-gray-300 hover:text-white"
-            onClick={copyCode}
-            size={18}
-          />
-        </div>
-
-        {/* Generate Button */}
-        <button
-          onClick={generateCode}
-          className="px-8 py-3 bg-[#002D59] hover:bg-[#014a8f] 
-                     rounded-md text-white transition"
-        >
-          Generate Access Code
-        </button>
-
-      </div>
-    </div>
-
-
-        {/* Save Button */}
-        <button className="px-8 py-3 bg-[#002D59] text-white rounded-lg  transition mt-4">
-          Save
-        </button>
+          {/* Save Button */}
+          <button 
+            type="submit"
+            disabled={isLoading}
+            className="px-8 py-3 bg-[#002D59] text-white rounded-lg hover:bg-[#014a8f] transition mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isLoading ? "Creating..." : "Save"}
+          </button>
+        </form>
       </div>
     </div>
   );
