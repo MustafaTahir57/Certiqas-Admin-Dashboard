@@ -1,0 +1,1 @@
+export const BASE_URL = "https://certiqas-backend-production.up.railway.app/api"
