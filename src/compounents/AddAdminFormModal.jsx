@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { createAdminCall, updateAdmin } from "../api/services";
+import { createAdminCall, updateAdmin } from "../api/admin/adminServices";
 import toast from "react-hot-toast";
 
 export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpdated }) {

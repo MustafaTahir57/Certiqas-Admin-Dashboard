@@ -1,30 +1,7 @@
-import { BASE_URL } from "../constants/Environment";
-
-const token = localStorage.getItem("token");
-
-export const loginCall = async ({ email, password }) => {
-  try {
-    const response = await fetch(`${BASE_URL}/admin/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
-
-    if (!response.ok) {
-      const errData = await response.json();
-      console.error(errData);
-      throw new Error(errData?.message || "Login failed");
-    }
-
-    const data = await response.json();
-    return data;
-  } catch (err) {
-    console.error("Error", err);
-    throw err;
-  }
-};
+import { BASE_URL } from "../../constants/Environment";
 
 export const createAdminCall = async ({ name, email, password }) => {
+  const token = localStorage.getItem("token");
   try {
     const response = await fetch(`${BASE_URL}/admin/create`, {
       method: "POST",
@@ -49,12 +26,13 @@ export const createAdminCall = async ({ name, email, password }) => {
 };
 
 export const getAllAdmins = async () => {
+  const token = localStorage.getItem("token");
   try {
     const response = await fetch(`${BASE_URL}/admin`, {
       method: "GET",
       headers: {
-        "Authorization": `Bearer ${token}`,   // send token
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
 
     if (!response.ok) {
@@ -63,7 +41,7 @@ export const getAllAdmins = async () => {
     }
 
     const data = await response.json();
-    return data?.admins; 
+    return data?.admins;
   } catch (err) {
     console.error("Error in getAllAdmins:", err);
     throw err;
@@ -71,11 +49,12 @@ export const getAllAdmins = async () => {
 };
 
 export const deleteAdmin = async (adminId) => {
+  const token = localStorage.getItem("token");
   try {
     const res = await fetch(`${BASE_URL}/admin/delete/${adminId}`, {
       method: "DELETE",
       headers: {
-        "Authorization": `Bearer ${token}`,
+        Authorization: `Bearer ${token}`,
       },
     });
 
@@ -92,6 +71,7 @@ export const deleteAdmin = async (adminId) => {
 };
 
 export const updateAdmin = async (adminId, { name, email, password }) => {
+  const token = localStorage.getItem("token");
   try {
     const response = await fetch(`${BASE_URL}/admin/update/${adminId}`, {
       method: "PUT",
@@ -114,5 +94,3 @@ export const updateAdmin = async (adminId, { name, email, password }) => {
     throw err;
   }
 };
-
-

@@ -3,7 +3,7 @@ import logo from "../assets/certiqas white 2.svg";
 import { FaEye } from "react-icons/fa";
 import "./login.css";
 import { Link, useNavigate } from "react-router-dom";
-import { loginCall } from "../api/services";
+import { loginCall } from "../api/auth/authServices";
 import toast from "react-hot-toast";
 
 const CertiqasLogin = () => {

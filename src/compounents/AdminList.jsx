@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getAllAdmins , deleteAdmin } from "../api/services";
+import { getAllAdmins , deleteAdmin } from "../api/admin/adminServices";
 import toast from "react-hot-toast";
 export default function AdminList({ onEdit, refreshTrigger }) {
   const [admin, setAdmin] = useState([]);
