@@ -1,9 +1,9 @@
 
-import { useState } from "react";
-import { createAdminCall } from "../api/services";
+import { useState, useEffect } from "react";
+import { createAdminCall, updateAdmin } from "../api/services";
 import toast from "react-hot-toast";
 
-export default function AddAdminForm({ isOpen, onClose }) {
+export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpdated }) {
   if (!isOpen) return null;
   
   const [formData, setFormData] = useState({
@@ -13,22 +13,45 @@ export default function AddAdminForm({ isOpen, onClose }) {
   });
   const [isLoading, setIsLoading] = useState(false);
 
+  useEffect(() => {
+    if (adminToEdit) {
+      setFormData({
+        name: adminToEdit.name || "",
+        email: adminToEdit.email || "",
+        password: ""
+      });
+    } else {
+      setFormData({ name: "", email: "", password: "" });
+    }
+  }, [adminToEdit]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    if (!formData.name.trim() || !formData.email.trim() || !formData.password.trim()) {
-      toast.error("All fields are required");
+    if (!formData.name.trim() || !formData.email.trim()) {
+      toast.error("Name and email are required");
+      return;
+    }
+
+    if (!adminToEdit && !formData.password.trim()) {
+      toast.error("Password is required");
       return;
     }
 
     setIsLoading(true);
     try {
-      await createAdminCall(formData);
-      toast.success("Admin created successfully");
+      if (adminToEdit) {
+        await updateAdmin(adminToEdit._id, formData);
+        toast.success("Admin updated successfully");
+        if (onAdminUpdated) onAdminUpdated();
+      } else {
+        await createAdminCall(formData);
+        toast.success("Admin created successfully");
+      }
       setFormData({ name: "", email: "", password: "" });
       onClose();
     } catch (error) {
-      toast.error(error.message || "Failed to create admin");
+      toast.error(error.message || (adminToEdit ? "Failed to update admin" : "Failed to create admin"));
     } finally {
       setIsLoading(false);
     }
@@ -79,10 +102,12 @@ export default function AddAdminForm({ isOpen, onClose }) {
 
           {/* --- Password --- */}
           <div className="mb-6">
-            <label className="block mb-2 text-gray-300">Password</label>
+            <label className="block mb-2 text-gray-300">
+              Password {adminToEdit && <span className="text-sm text-gray-500">(leave blank to keep current)</span>}
+            </label>
             <input
               type="password"
-              placeholder="Enter password"
+              placeholder={adminToEdit ? "Leave blank to keep current password" : "Enter password"}
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               className="w-full bg-[#191919] border border-[#2f2f2f] text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-600"
@@ -95,7 +120,7 @@ export default function AddAdminForm({ isOpen, onClose }) {
             disabled={isLoading}
             className="px-8 py-3 bg-[#002D59] text-white rounded-lg hover:bg-[#014a8f] transition mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isLoading ? "Creating..." : "Save"}
+            {isLoading ? (adminToEdit ? "Updating..." : "Creating...") : "Save"}
           </button>
         </form>
       </div>
