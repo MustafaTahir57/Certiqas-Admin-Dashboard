@@ -24,7 +24,9 @@ const CertiqasLogin = () => {
       navigate("/AddProperty");
     } catch (err) {
       console.error(err);
-      toast.error(err.message || "Login failed. Please check your credentials.");
+      toast.error(
+        err.message || "Login failed. Please check your credentials."
+      );
     } finally {
       setLoading(false);
     }
@@ -76,7 +78,8 @@ const CertiqasLogin = () => {
 
         <button
           type="submit"
-          className="w-full bg-[#002D59] hover:bg-[#002D59] py-4  rounded-md text-white text-sm tracking-wide hover:bg-blue-800 transition "
+          className="w-full bg-[#002D59] hover:bg-[#002D59] py-4  rounded-md text-white text-sm tracking-wide hover:bg-blue-800 transition disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled={loading}
         >
           {loading ? "Signing In" : "Sign In"}
         </button>
