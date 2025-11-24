@@ -3,14 +3,18 @@ import { getAllAdmins , deleteAdmin } from "../api/services";
 import toast from "react-hot-toast";
 export default function AdminList({ onEdit, refreshTrigger }) {
   const [admin, setAdmin] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchAdmins = async () => {
+      setLoading(true);
       try {
         const data = await getAllAdmins();
         setAdmin(data);
       } catch (err) {
         console.error(err);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -27,6 +31,23 @@ export default function AdminList({ onEdit, refreshTrigger }) {
       toast.error(err.message || "Failed to delete the admin");
     }
   };
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center w-full">
+        <div className="w-full max-w-6xl bg-[#191919] p-6 rounded-xl shadow-xl">
+          <h1 className="text-xl mb-6 font-medium text-white">Admin List</h1>
+          <div className="flex flex-col items-center justify-center py-16">
+            <div className="relative w-16 h-16 mb-4">
+              <div className="absolute inset-0 border-4 border-[#262626] rounded-full"></div>
+              <div className="absolute inset-0 border-4 border-[#C7A762] rounded-full border-t-transparent animate-spin"></div>
+            </div>
+            <p className="text-gray-400 text-sm">Loading admins...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex justify-center items-center w-full  ">
