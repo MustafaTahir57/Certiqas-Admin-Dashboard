@@ -1,10 +1,29 @@
-import { useState } from "react";
+import { useState , useEffect } from "react";
 import BrokersList from "../compounents/BrokersList";
 import DashboardLayout from "../compounents/DashboardLayout";
 import AddBrokerForm from "../compounents/AddBrokerFormModal";
+import { getAllBrokers } from "../api/broker/brokerServices";
 
 export default function BrokerManagement() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [brokers, setBrokers] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const fetchBrokers = async () => {
+    setLoading(true);
+    try {
+      const data = await getAllBrokers();
+      setBrokers(data);
+    } catch (err) {
+      console.error("Failed to fetch brokers", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchBrokers();
+  }, []);
 
   return (
     <DashboardLayout>
@@ -20,7 +39,7 @@ export default function BrokerManagement() {
       </div>
 
       {/* Brokers Table */}
-      <BrokersList />
+      <BrokersList brokers={brokers} loading={loading}/>
 
       {/* Modal */}
       <AddBrokerForm

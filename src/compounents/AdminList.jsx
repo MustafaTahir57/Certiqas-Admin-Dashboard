@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { getAllAdmins , deleteAdmin } from "../api/admin/adminServices";
+import { getAllAdmins, deleteAdmin } from "../api/admin/adminServices";
 import toast from "react-hot-toast";
+import Loader from "./Loader";
 export default function AdminList({ onEdit, refreshTrigger }) {
   const [admin, setAdmin] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -34,18 +35,7 @@ export default function AdminList({ onEdit, refreshTrigger }) {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center w-full">
-        <div className="w-full max-w-6xl bg-[#191919] p-6 rounded-xl shadow-xl">
-          <h1 className="text-xl mb-6 font-medium text-white">Admin List</h1>
-          <div className="flex flex-col items-center justify-center py-16">
-            <div className="relative w-16 h-16 mb-4">
-              <div className="absolute inset-0 border-4 border-[#262626] rounded-full"></div>
-              <div className="absolute inset-0 border-4 border-[#C7A762] rounded-full border-t-transparent animate-spin"></div>
-            </div>
-            <p className="text-gray-400 text-sm">Loading admins...</p>
-          </div>
-        </div>
-      </div>
+       <Loader name="Admins"/>
     );
   }
 
@@ -70,14 +60,14 @@ export default function AdminList({ onEdit, refreshTrigger }) {
 
           {/* Table Body */}
           <tbody>
-            {admin.map((b, i) => (
+            {admin?.map((b, i) => (
               <tr
                 key={i}
                 className="border-b border-gray-800 hover:bg-[#151515]"
               >
-                <td className="p-4">{b.name}</td>
-                <td className="p-4">{b.email}</td>
-                <td className="p-4">{b.role}</td>
+                <td className="p-4">{b?.name}</td>
+                <td className="p-4">{b?.email}</td>
+                <td className="p-4">{b?.role}</td>
 
                 <td className="p-4 flex gap-3 justify-center">
                   <button

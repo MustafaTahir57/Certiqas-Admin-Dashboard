@@ -63,7 +63,6 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
       style={{ fontSize: "16px" }}
     >
       <div className="bg-black w-full max-w-5xl p-8 rounded-xl relative shadow-2xl">
-        {/* Close Button */}
         <button
           onClick={onClose}
           className="absolute right-4 top-4 text-white text-2xl hover:text-gray-300"
@@ -71,13 +70,8 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
           ✖
         </button>
 
-        {/* Form Title */}
-        {/* <h2 className="text-xl text-white font-semibold mb-6">
-          Add New Admin
-        </h2> */}
-
         <form onSubmit={handleSubmit}>
-          {/* --- Admin Name --- */}
+
           <div className="mb-6">
             <label className="block mb-2 text-gray-300">Admin Name</label>
             <input
@@ -89,7 +83,6 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
             />
           </div>
 
-          {/* --- Email --- */}
           <div className="mb-6">
             <label className="block mb-2 text-gray-300">Admin Email</label>
             <input
@@ -101,7 +94,6 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
             />
           </div>
 
-          {/* --- Password --- */}
           <div className="mb-6">
             <label className="block mb-2 text-gray-300">
               Password {adminToEdit && <span className="text-sm text-gray-500">(leave blank to keep current)</span>}
@@ -115,7 +107,6 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
             />
           </div>
 
-          {/* Save Button */}
           <button 
             type="submit"
             disabled={isLoading}
