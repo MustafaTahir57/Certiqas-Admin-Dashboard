@@ -91,4 +91,28 @@ export const deleteAdmin = async (adminId) => {
   }
 };
 
+export const updateAdmin = async (adminId, { name, email, password }) => {
+  try {
+    const response = await fetch(`${BASE_URL}/admin/update/${adminId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ name, email, password }),
+    });
+
+    if (!response.ok) {
+      const errData = await response.json();
+      throw new Error(errData?.message || "Failed to update admin");
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (err) {
+    console.error("Error", err);
+    throw err;
+  }
+};
+
 

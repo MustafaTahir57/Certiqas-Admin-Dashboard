@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { getAllAdmins , deleteAdmin } from "../api/services";
 import toast from "react-hot-toast";
-export default function AdminList() {
+export default function AdminList({ onEdit, refreshTrigger }) {
   const [admin, setAdmin] = useState([]);
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export default function AdminList() {
     };
 
     fetchAdmins();
-  }, []);
+  }, [refreshTrigger]);
 
   const handleDelete = async (id) => {
     try {
@@ -62,6 +62,7 @@ export default function AdminList() {
                   <button
                     className="px-4 py-2 border border-[#C7A762] text-white rounded-md hover:bg-[#C7A762] hover:text-black transition"
                     style={{ fontSize: "14px" }}
+                    onClick={() => onEdit(b)}
                   >
                     Edit Details
                   </button>
