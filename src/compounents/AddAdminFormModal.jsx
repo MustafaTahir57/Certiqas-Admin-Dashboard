@@ -47,6 +47,7 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
       } else {
         await createAdminCall(formData);
         toast.success("Admin created successfully");
+        onAdminUpdated();
       }
       setFormData({ name: "", email: "", password: "" });
       onClose();
