@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { getAllAdmins, deleteAdmin } from "../api/admin/adminServices";
 import toast from "react-hot-toast";
 import Loader from "./Loader";
-export default function AdminList({ onEdit, refreshTrigger }) {
+export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
   const [admin, setAdmin] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -22,16 +22,6 @@ export default function AdminList({ onEdit, refreshTrigger }) {
     fetchAdmins();
   }, [refreshTrigger]);
 
-  const handleDelete = async (id) => {
-    try {
-      await deleteAdmin(id);
-      toast.success("Admin Deleted!");
-      setAdmin((prev) => prev.filter((a) => a._id !== id));
-    } catch (err) {
-      console.error(err);
-      toast.error(err.message || "Failed to delete the admin");
-    }
-  };
 
   if (loading) {
     return (
@@ -81,7 +71,7 @@ export default function AdminList({ onEdit, refreshTrigger }) {
                   <button
                     className="px-4 py-2 border border-[#AA2B2B] textdelet rounded-md hover:bg-[#AA2B2B] hover:text-white transition"
                     style={{ fontSize: "14px" }}
-                    onClick={() => handleDelete(b._id)}
+                    onClick={() => onDelete(b._id)}
                   >
                     Delete
                   </button>

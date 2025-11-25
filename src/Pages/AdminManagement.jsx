@@ -3,11 +3,17 @@ import BrokersList from "../compounents/BrokersList";
 import DashboardLayout from "../compounents/DashboardLayout";
 import AddAdminForm from "../compounents/AddAdminFormModal";
 import AdminList from "../compounents/AdminList";
+import ConfirmationModal from "../compounents/ConfirmationModal";
+import { deleteAdmin } from "../api/admin/adminServices";
+import toast from "react-hot-toast";
 
 export default function AdminManagement() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [adminToEdit, setAdminToEdit] = useState(null);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [adminToDelete, setAdminToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const handleAddAdmin = () => {
     setAdminToEdit(null);
@@ -28,6 +34,33 @@ export default function AdminManagement() {
     setRefreshTrigger(prev => prev + 1);
   };
 
+  const handleDelete = (adminId) => {
+    setAdminToDelete(adminId);
+    setIsDeleteModalOpen(true);
+  };
+
+  const confirmDelete = async () => {
+    if (!adminToDelete) return;
+    
+    setIsDeleting(true);
+    try {
+      await deleteAdmin(adminToDelete);
+      toast.success("Admin deleted successfully");
+      setRefreshTrigger(prev => prev + 1);
+      setIsDeleteModalOpen(false);
+      setAdminToDelete(null);
+    } catch (err) {
+      toast.error(err.message || "Failed to delete admin");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const handleCancelDelete = () => {
+    setIsDeleteModalOpen(false);
+    setAdminToDelete(null);
+  };
+
   return (
     <DashboardLayout>
       {/* Top Button */}
@@ -42,14 +75,28 @@ export default function AdminManagement() {
       </div>
 
       {/* Brokers Table */}
-      <AdminList onEdit={handleEditAdmin} refreshTrigger={refreshTrigger} />
+      <AdminList 
+        onEdit={handleEditAdmin} 
+        onDelete={handleDelete}
+        refreshTrigger={refreshTrigger} 
+      />
 
-      {/* Modal */}
+      {/* Add/Edit Admin Modal */}
       <AddAdminForm
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         adminToEdit={adminToEdit}
         onAdminUpdated={handleAdminUpdated}
+      />
+
+      {/* Delete Confirmation Modal */}
+      <ConfirmationModal
+        isOpen={isDeleteModalOpen}
+        onClose={handleCancelDelete}
+        onConfirm={confirmDelete}
+        title="Delete Admin"
+        message="Are you sure you want to delete this admin? This action cannot be undone."
+        loading={isDeleting}
       />
     </DashboardLayout>
   );
