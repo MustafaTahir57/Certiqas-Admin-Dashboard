@@ -1,0 +1,41 @@
+/* Phone Input Custom Styling */
+.PhoneInput {
+  background-color: #191919;
+  border-radius: 0.5rem;
+}
+
+.PhoneInputInput {
+  background-color: #191919 !important;
+  color: #d1d5db !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+}
+
+.PhoneInputInput:focus {
+  outline: none !important;
+}
+
+.PhoneInputCountry {
+  background-color: #191919;
+  border: none;
+  padding: 0 0.5rem;
+}
+
+.PhoneInputCountrySelect {
+  background-color: #191919;
+  color: #d1d5db;
+  border: none;
+  outline: none;
+}
+
+.PhoneInputCountrySelectArrow {
+  color: #d1d5db;
+  opacity: 0.5;
+}
+
+.PhoneInputCountryIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
