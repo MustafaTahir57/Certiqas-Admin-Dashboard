@@ -45,6 +45,7 @@ export default function BrokerManagement() {
       <AddBrokerForm
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
+        onSuccess={fetchBrokers}
       />
     </DashboardLayout>
   );
