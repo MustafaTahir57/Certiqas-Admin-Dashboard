@@ -12,6 +12,7 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
     password: ""
   });
   const [isLoading, setIsLoading] = useState(false);
+  const [emailError, setEmailError] = useState("");
 
   useEffect(() => {
     if (adminToEdit) {
@@ -20,16 +21,39 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
         email: adminToEdit.email || "",
         password: ""
       });
+      setEmailError("");
     } else {
       setFormData({ name: "", email: "", password: "" });
+      setEmailError("");
     }
   }, [adminToEdit]);
+
+  const validateEmail = (email) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const handleEmailChange = (e) => {
+    const email = e.target.value;
+    setFormData({ ...formData, email });
+    
+    if (email && !validateEmail(email)) {
+      setEmailError("Please enter a valid email address");
+    } else {
+      setEmailError("");
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (!formData.name.trim() || !formData.email.trim()) {
       toast.error("Name and email are required");
+      return;
+    }
+
+    if (!validateEmail(formData.email)) {
+      toast.error("Please enter a valid email address");
       return;
     }
 
@@ -89,9 +113,10 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
               type="email"
               placeholder="abc@gmail.com"
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full bg-[#191919] border border-[#2f2f2f] text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-600"
+              onChange={handleEmailChange}
+              className={`w-full bg-[#191919] border ${emailError ? 'border-red-500' : 'border-[#2f2f2f]'} text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 ${emailError ? 'focus:ring-red-500' : 'focus:ring-blue-600'}`}
             />
+            {emailError && <p className="text-red-500 text-sm mt-1">{emailError}</p>}
           </div>
 
           <div className="mb-6">
