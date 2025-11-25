@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { createBrokerCall } from "../api/broker/brokerServices";
 import toast from "react-hot-toast";
+import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
+import "react-phone-number-input/style.css";
+import "./phoneInput.css";
 
 export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
   const [brokerName, setBrokerName] = useState("");
@@ -8,6 +11,7 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
   const [contactNo, setContactNo] = useState("");
   const [loading, setLoading] = useState(false);
   const [emailError, setEmailError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
 
   const validateEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -25,6 +29,16 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
     }
   };
 
+  const handlePhoneChange = (value) => {
+    setContactNo(value || "");
+    
+    if (value && !isValidPhoneNumber(value)) {
+      setPhoneError("Please enter a valid phone number");
+    } else {
+      setPhoneError("");
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     
@@ -38,6 +52,11 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
       return;
     }
 
+    if (!isValidPhoneNumber(contactNo)) {
+      toast.error("Please enter a valid phone number");
+      return;
+    }
+
     setLoading(true);
     try {
       await createBrokerCall({ brokerName, brokerEmail, contactNo });
@@ -46,6 +65,7 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
       setBrokerEmail("");
       setContactNo("");
       setEmailError("");
+      setPhoneError("");
       onClose();
       if (onSuccess) onSuccess();
     } catch (err) {
@@ -108,14 +128,19 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
           {/* --- Contact --- */}
           <div className="mb-6">
             <label className="block mb-2 text-gray-300 ">Contact No</label>
-            <input
-              type="text"
-              placeholder="03001234567"
+            <PhoneInput
+              international
+              defaultCountry="PK"
               value={contactNo}
-              onChange={(e) => setContactNo(e.target.value)}
-              className="w-full bg-[#191919] border border-[#2f2f2f] text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-600"
+              onChange={handlePhoneChange}
+              className={`w-full bg-[#191919] border ${phoneError ? 'border-red-500' : 'border-[#2f2f2f]'} text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 ${phoneError ? 'focus:ring-red-500' : 'focus:ring-blue-600'}`}
               disabled={loading}
+              style={{
+                backgroundColor: '#191919',
+                color: '#d1d5db',
+              }}
             />
+            {phoneError && <p className="text-red-500 text-sm mt-1">{phoneError}</p>}
           </div>
 
           {/* Save Button */}
