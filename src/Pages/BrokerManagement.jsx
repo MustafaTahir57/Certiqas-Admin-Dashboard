@@ -2,6 +2,7 @@ import { useState , useEffect } from "react";
 import BrokersList from "../compounents/BrokersList";
 import DashboardLayout from "../compounents/DashboardLayout";
 import AddBrokerForm from "../compounents/AddBrokerFormModal";
+import ConfirmationModal from "../compounents/ConfirmationModal";
 import { getAllBrokers, deleteBrokerCall } from "../api/broker/brokerServices";
 import toast from "react-hot-toast";
 
@@ -10,6 +11,9 @@ export default function BrokerManagement() {
   const [brokers, setBrokers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedBroker, setSelectedBroker] = useState(null);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [brokerToDelete, setBrokerToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const fetchBrokers = async () => {
     setLoading(true);
@@ -32,18 +36,31 @@ export default function BrokerManagement() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = async (brokerId) => {
-    if (!window.confirm("Are you sure you want to delete this broker?")) {
-      return;
-    }
+  const handleDelete = (brokerId) => {
+    setBrokerToDelete(brokerId);
+    setIsDeleteModalOpen(true);
+  };
+
+  const confirmDelete = async () => {
+    if (!brokerToDelete) return;
     
+    setIsDeleting(true);
     try {
-      await deleteBrokerCall(brokerId);
+      await deleteBrokerCall(brokerToDelete);
       toast.success("Broker deleted successfully");
       fetchBrokers();
+      setIsDeleteModalOpen(false);
+      setBrokerToDelete(null);
     } catch (err) {
       toast.error(err.message || "Failed to delete broker");
+    } finally {
+      setIsDeleting(false);
     }
+  };
+
+  const handleCancelDelete = () => {
+    setIsDeleteModalOpen(false);
+    setBrokerToDelete(null);
   };
 
   const handleCloseModal = () => {
@@ -72,12 +89,22 @@ export default function BrokerManagement() {
         onDelete={handleDelete}
       />
 
-      {/* Modal */}
+      {/* Add/Edit Broker Modal */}
       <AddBrokerForm
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         onSuccess={fetchBrokers}
         brokerData={selectedBroker}
+      />
+
+      {/* Delete Confirmation Modal */}
+      <ConfirmationModal
+        isOpen={isDeleteModalOpen}
+        onClose={handleCancelDelete}
+        onConfirm={confirmDelete}
+        title="Delete Broker"
+        message="Are you sure you want to delete this broker? This action cannot be undone."
+        loading={isDeleting}
       />
     </DashboardLayout>
   );
