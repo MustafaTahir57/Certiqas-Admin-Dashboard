@@ -1,17 +1,33 @@
-import { useState } from "react";
-import { createBrokerCall } from "../api/broker/brokerServices";
+import { useState, useEffect } from "react";
+import { createBrokerCall, updateBrokerCall } from "../api/broker/brokerServices";
 import toast from "react-hot-toast";
 import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import "./phoneInput.css";
 
-export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
+export default function AddBrokerForm({ isOpen, onClose, onSuccess, brokerData = null }) {
   const [brokerName, setBrokerName] = useState("");
   const [brokerEmail, setBrokerEmail] = useState("");
   const [contactNo, setContactNo] = useState("");
   const [loading, setLoading] = useState(false);
   const [emailError, setEmailError] = useState("");
   const [phoneError, setPhoneError] = useState("");
+
+  const isEditMode = !!brokerData;
+
+  useEffect(() => {
+    if (brokerData) {
+      setBrokerName(brokerData.brokerName || "");
+      setBrokerEmail(brokerData.brokerEmail || "");
+      setContactNo(brokerData.contactNo || "");
+    } else {
+      setBrokerName("");
+      setBrokerEmail("");
+      setContactNo("");
+    }
+    setEmailError("");
+    setPhoneError("");
+  }, [brokerData, isOpen]);
 
   const validateEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -59,8 +75,13 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
 
     setLoading(true);
     try {
-      await createBrokerCall({ brokerName, brokerEmail, contactNo });
-      toast.success("Broker created successfully");
+      if (isEditMode) {
+        await updateBrokerCall(brokerData._id, { brokerName, brokerEmail, contactNo });
+        toast.success("Broker updated successfully");
+      } else {
+        await createBrokerCall({ brokerName, brokerEmail, contactNo });
+        toast.success("Broker created successfully");
+      }
       setBrokerName("");
       setBrokerEmail("");
       setContactNo("");
@@ -69,7 +90,7 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
       onClose();
       if (onSuccess) onSuccess();
     } catch (err) {
-      toast.error(err.message || "Failed to create broker");
+      toast.error(err.message || `Failed to ${isEditMode ? 'update' : 'create'} broker`);
     } finally {
       setLoading(false);
     }
@@ -94,7 +115,7 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
 
         {/* Form Title */}
         <h2 className="text-xl text-white font-semibold mb-6">
-          Add New Broker
+          {isEditMode ? "Edit Broker" : "Add New Broker"}
         </h2>
 
         <form onSubmit={handleSubmit}>
