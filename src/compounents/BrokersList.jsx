@@ -1,7 +1,7 @@
 import Loader from "./Loader";
 import { formatDate } from "../utils/formatDate";
 
-export default function BrokersList({ brokers, loading }) {
+export default function BrokersList({ brokers, loading, onEdit, onDelete }) {
 
   if (loading) {
     return (
@@ -39,6 +39,7 @@ export default function BrokersList({ brokers, loading }) {
 
                 <td className="p-4 flex gap-3 justify-center">
                   <button
+                    onClick={() => onEdit(b)}
                     className="px-4 py-2 border border-[#C7A762] text-white rounded-md hover:bg-[#C7A762] hover:text-black transition"
                     style={{ fontSize: "14px" }}
                   >
@@ -46,6 +47,7 @@ export default function BrokersList({ brokers, loading }) {
                   </button>
 
                   <button
+                    onClick={() => onDelete(b._id)}
                     className="px-4 py-2 border border-[#AA2B2B] textdelet rounded-md hover:bg-[#AA2B2B] hover:text-white transition"
                     style={{ fontSize: "14px" }}
                   >
