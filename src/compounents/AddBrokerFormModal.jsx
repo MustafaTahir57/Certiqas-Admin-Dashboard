@@ -7,12 +7,34 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
   const [brokerEmail, setBrokerEmail] = useState("");
   const [contactNo, setContactNo] = useState("");
   const [loading, setLoading] = useState(false);
+  const [emailError, setEmailError] = useState("");
+
+  const validateEmail = (email) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const handleEmailChange = (e) => {
+    const email = e.target.value;
+    setBrokerEmail(email);
+    
+    if (email && !validateEmail(email)) {
+      setEmailError("Please enter a valid email address");
+    } else {
+      setEmailError("");
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (!brokerName.trim() || !brokerEmail.trim() || !contactNo.trim()) {
       toast.error("All fields are required");
+      return;
+    }
+
+    if (!validateEmail(brokerEmail)) {
+      toast.error("Please enter a valid email address");
       return;
     }
 
@@ -23,6 +45,7 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
       setBrokerName("");
       setBrokerEmail("");
       setContactNo("");
+      setEmailError("");
       onClose();
       if (onSuccess) onSuccess();
     } catch (err) {
@@ -75,10 +98,11 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess }) {
               type="email"
               placeholder="abc@gmail.com"
               value={brokerEmail}
-              onChange={(e) => setBrokerEmail(e.target.value)}
-              className="w-full bg-[#191919] border border-[#2f2f2f] text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-600"
+              onChange={handleEmailChange}
+              className={`w-full bg-[#191919] border ${emailError ? 'border-red-500' : 'border-[#2f2f2f]'} text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 ${emailError ? 'focus:ring-red-500' : 'focus:ring-blue-600'}`}
               disabled={loading}
             />
+            {emailError && <p className="text-red-500 text-sm mt-1">{emailError}</p>}
           </div>
 
           {/* --- Contact --- */}
