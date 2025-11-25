@@ -22,3 +22,28 @@ export const getAllBrokers = async () => {
     throw err;
   }
 };
+
+export const createBrokerCall = async ({ brokerName, brokerEmail, contactNo }) => {
+  const token = localStorage.getItem("token");
+  try {
+    const response = await fetch(`${BASE_URL}/broker/create`, {
+      method: "post",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ brokerName, brokerEmail, contactNo }),
+    });
+
+    if (!response?.ok) {
+      const errData = await response.json();
+      throw new Error(errData?.message || "Failed to create admin");
+    }
+    const data = await response.json();
+    return data;
+  } catch (err) {
+    console.error("Error in creating the Broker:", err)
+    throw err;
+  }
+
+}
