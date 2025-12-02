@@ -15,12 +15,12 @@ export const createProperty = async (formData) => {
       body: formData, // FormData is sent without Content-Type header
     });
 
-    if (!response.ok) {
-      const errorData = await response.json();
+    if (!response?.ok) {
+      const errorData = await response?.json();
       throw new Error(errorData.message || "Failed to create property");
     }
 
-    return await response.json();
+    return await response?.json();
   } catch (error) {
     throw error;
   }
@@ -40,12 +40,12 @@ export const getAllProperties = async () => {
       },
     });
 
-    if (!response.ok) {
-      const errorData = await response.json();
+    if (!response?.ok) {
+      const errorData = await response?.json();
       throw new Error(errorData.message || "Failed to fetch properties");
     }
 
-    return await response.json();
+    return await response?.json();
   } catch (error) {
     throw error;
   }

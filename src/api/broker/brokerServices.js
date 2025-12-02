@@ -10,12 +10,12 @@ export const getAllBrokers = async () => {
       },
     });
 
-    if (!response.ok) {
-      const errData = await response.json();
+    if (!response?.ok) {
+      const errData = await response?.json();
       throw new Error(errData?.message || "Failed to fetch admins");
     }
 
-    const data = await response.json();
+    const data = await response?.json();
     return data;
   } catch (err) {
     console.error("Error in getAllAdmins:", err);
@@ -36,10 +36,10 @@ export const createBrokerCall = async ({ brokerName, brokerEmail, contactNo }) =
     });
 
     if (!response?.ok) {
-      const errData = await response.json();
+      const errData = await response?.json();
       throw new Error(errData?.message || "Failed to create admin");
     }
-    const data = await response.json();
+    const data = await response?.json();
     return data;
   } catch (err) {
     console.error("Error in creating the Broker:", err)
@@ -61,10 +61,10 @@ export const updateBrokerCall = async (brokerId, { brokerName, brokerEmail, cont
     });
 
     if (!response?.ok) {
-      const errData = await response.json();
+      const errData = await response?.json();
       throw new Error(errData?.message || "Failed to update broker");
     }
-    const data = await response.json();
+    const data = await response?.json();
     return data;
   } catch (err) {
     console.error("Error in updating the Broker:", err)
@@ -83,10 +83,10 @@ export const deleteBrokerCall = async (brokerId) => {
     });
 
     if (!response?.ok) {
-      const errData = await response.json();
+      const errData = await response?.json();
       throw new Error(errData?.message || "Failed to delete broker");
     }
-    const data = await response.json();
+    const data = await response?.json();
     return data;
   } catch (err) {
     console.error("Error in deleting the Broker:", err)

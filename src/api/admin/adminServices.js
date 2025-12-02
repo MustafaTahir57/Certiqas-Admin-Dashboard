@@ -12,12 +12,12 @@ export const createAdminCall = async ({ name, email, password }) => {
       body: JSON.stringify({ name, email, password }),
     });
 
-    if (!response.ok) {
-      const errData = await response.json();
+    if (!response?.ok) {
+      const errData = await response?.json();
       throw new Error(errData?.message || "Failed to create admin");
     }
 
-    const data = await response.json();
+    const data = await response?.json();
     return data;
   } catch (err) {
     console.error("Error", err);
@@ -35,12 +35,12 @@ export const getAllAdmins = async () => {
       },
     });
 
-    if (!response.ok) {
-      const errData = await response.json();
+    if (!response?.ok) {
+      const errData = await response?.json();
       throw new Error(errData?.message || "Failed to fetch admins");
     }
 
-    const data = await response.json();
+    const data = await response?.json();
     return data?.admins;
   } catch (err) {
     console.error("Error in getAllAdmins:", err);
@@ -82,12 +82,12 @@ export const updateAdmin = async (adminId, { name, email, password }) => {
       body: JSON.stringify({ name, email, password }),
     });
 
-    if (!response.ok) {
-      const errData = await response.json();
+    if (!response?.ok) {
+      const errData = await response?.json();
       throw new Error(errData?.message || "Failed to update admin");
     }
 
-    const data = await response.json();
+    const data = await response?.json();
     return data;
   } catch (err) {
     console.error("Error", err);
