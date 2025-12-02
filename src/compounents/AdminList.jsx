@@ -30,56 +30,58 @@ export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
   }
 
   return (
-    <div className="flex justify-center items-center w-full  ">
-      <div className="w-full max-w-6xl bg-[#191919] p-6 rounded-xl shadow-xl overflow-x-auto">
-        <h1 className="text-xl mb-6 font-medium text-white">Admin List</h1>
+    <div className="flex justify-center items-center w-full">
+      <div className="w-full max-w-6xl bg-[#191919] p-3 sm:p-6 rounded-xl shadow-xl overflow-x-auto">
+        <h1 className="text-lg sm:text-xl mb-4 sm:mb-6 font-medium text-white">Admin List</h1>
 
-        <table
-          className="w-full text-left text-gray-300 border-collapse"
-          style={{ fontSize: "14px" }}
-        >
-          {/* Table Header */}
-          <thead>
-            <tr className="bg-[#1c1c1c]">
-              <th className="p-4">Name</th>
-              <th className="p-4">Email</th>
-              <th className="p-4">Role</th>
-              <th className="p-4 text-center">Actions</th>
-            </tr>
-          </thead>
-
-          {/* Table Body */}
-          <tbody>
-            {admin?.map((b, i) => (
-              <tr
-                key={i}
-                className="border-b border-gray-800 hover:bg-[#151515]"
-              >
-                <td className="p-4">{b?.name}</td>
-                <td className="p-4">{b?.email}</td>
-                <td className="p-4">{b?.role}</td>
-
-                <td className="p-4 flex gap-3 justify-center">
-                  <button
-                    className="px-4 py-2 border border-[#C7A762] text-white rounded-md hover:bg-[#C7A762] hover:text-black transition"
-                    style={{ fontSize: "14px" }}
-                    onClick={() => onEdit(b)}
-                  >
-                    Edit Details
-                  </button>
-
-                  <button
-                    className="px-4 py-2 border border-[#AA2B2B] textdelet rounded-md hover:bg-[#AA2B2B] hover:text-white transition"
-                    style={{ fontSize: "14px" }}
-                    onClick={() => onDelete(b._id)}
-                  >
-                    Delete
-                  </button>
-                </td>
+        <div className="overflow-x-auto -mx-3 sm:mx-0">
+          <table
+            className="w-full text-left text-gray-300 border-collapse min-w-[600px]"
+            style={{ fontSize: "14px" }}
+          >
+            {/* Table Header */}
+            <thead>
+              <tr className="bg-[#1c1c1c]">
+                <th className="p-2 sm:p-4 whitespace-nowrap">Name</th>
+                <th className="p-2 sm:p-4 whitespace-nowrap">Email</th>
+                <th className="p-2 sm:p-4 whitespace-nowrap">Role</th>
+                <th className="p-2 sm:p-4 text-center whitespace-nowrap">Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+
+            {/* Table Body */}
+            <tbody>
+              {admin?.map((b, i) => (
+                <tr
+                  key={i}
+                  className="border-b border-gray-800 hover:bg-[#151515]"
+                >
+                  <td className="p-2 sm:p-4 whitespace-nowrap">{b?.name}</td>
+                  <td className="p-2 sm:p-4 whitespace-nowrap">{b?.email}</td>
+                  <td className="p-2 sm:p-4 whitespace-nowrap">{b?.role}</td>
+
+                  <td className="p-2 sm:p-4">
+                    <div className="flex gap-2 justify-center flex-nowrap">
+                      <button
+                        className="px-2 sm:px-4 py-1.5 sm:py-2 border border-[#C7A762] text-white rounded-md hover:bg-[#C7A762] hover:text-black transition whitespace-nowrap text-xs sm:text-sm"
+                        onClick={() => onEdit(b)}
+                      >
+                        Edit
+                      </button>
+
+                      <button
+                        className="px-2 sm:px-4 py-1.5 sm:py-2 border border-[#AA2B2B] textdelet rounded-md hover:bg-[#AA2B2B] hover:text-white transition whitespace-nowrap text-xs sm:text-sm"
+                        onClick={() => onDelete(b._id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
