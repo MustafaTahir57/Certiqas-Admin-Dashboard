@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { FiEye, FiChevronDown } from "react-icons/fi";
 import BrokerSelectionModal from "./BrokerSelectionModal";
 
 export default function AddPropertyForm() {
@@ -25,52 +24,53 @@ export default function AddPropertyForm() {
         </button>
       </div>
 
-      {/* Property Title - Price - Ownership */}
+      {/* RERA Permit - Property ID - Developer Name */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         
-        {/* Property Title */}
+        {/* RERA Permit */}
         <div>
-          <label className="block mb-2 text-sm">Property Title</label>
+          <label className="block mb-2 text-sm">RERA Permit</label>
           <input
             type="text"
-            placeholder="Enter Property Title"
+            placeholder="e.g., RERA-DXB-2024-00315"
             className="w-full bg-[#191919] border border-[#262626] 
                        px-4 py-3 rounded-md"
           />
         </div>
 
-        {/* Price */}
+        {/* Property ID */}
         <div>
-          <label className="block mb-2 text-sm">Price</label>
+          <label className="block mb-2 text-sm">Property ID</label>
           <input
             type="text"
-            placeholder="Enter Amount"
+            placeholder="e.g., PROP-2024-000987"
             className="w-full bg-[#191919] border border-[#262626] 
                        px-4 py-3 rounded-md"
           />
         </div>
 
-        {/* Ownership Type (Custom Select) */}
+        {/* Developer Name */}
         <div>
-          <label className="block mb-2 text-sm">Ownership Type</label>
-
-          <div className="relative">
-            <select
-              className="w-full bg-[#191919] border border-[#262626] 
-                         px-4 py-3 rounded-md appearance-none text-white"
-            >
-              <option>Freehold</option>
-              <option>Leasehold</option>
-            </select>
-
-            <FiChevronDown
-              className="absolute right-4 top-1/2 -translate-y-1/2 
-                         text-gray-400 pointer-events-none"
-              size={20}
-            />
-          </div>
+          <label className="block mb-2 text-sm">Developer Name</label>
+          <input
+            type="text"
+            placeholder="Enter Developer Name"
+            className="w-full bg-[#191919] border border-[#262626] 
+                       px-4 py-3 rounded-md"
+          />
         </div>
 
+      </div>
+
+      {/* Project Name */}
+      <div className="mt-6">
+        <label className="block mb-2 text-sm">Project Name</label>
+        <input
+          type="text"
+          placeholder="e.g., Dubai Creek Harbour 2320"
+          className="w-full bg-[#191919] border border-[#262626] 
+                     px-4 py-3 rounded-md"
+        />
       </div>
 
       {/* Description */}
@@ -84,98 +84,26 @@ export default function AddPropertyForm() {
         ></textarea>
       </div>
 
-      {/* City - Country - Address */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-
-        <div>
-          <label className="block mb-2 text-sm">City</label>
-          <input
-            type="text"
-            placeholder="Enter City"
-            className="w-full bg-[#191919] border border-[#262626] 
-                       px-4 py-3 rounded-md"
-          />
-        </div>
-
-        <div>
-          <label className="block mb-2 text-sm">Country</label>
-          <input
-            type="text"
-            placeholder="Enter Country"
-            className="w-full bg-[#191919] border border-[#262626] 
-                       px-4 py-3 rounded-md"
-          />
-        </div>
-
-        <div>
-          <label className="block mb-2 text-sm">Address</label>
-          <input
-            type="text"
-            placeholder="Enter Complete Address"
-            className="w-full bg-[#191919] border border-[#262626] 
-                       px-4 py-3 rounded-md"
-          />
-        </div>
-
+      {/* Location */}
+      <div className="mt-6">
+        <label className="block mb-2 text-sm">Location</label>
+        <input
+          type="text"
+          placeholder="e.g., Dubai Creek, UK"
+          className="w-full bg-[#191919] border border-[#262626] 
+                     px-4 py-3 rounded-md"
+        />
       </div>
 
-      {/* Area Size - Property Type - Visibility */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-
-        {/* Area Size with Eye Icon */}
-        <div>
-          <label className="block mb-2 text-sm">Area Size</label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Enter Area Size"
-              className="w-full bg-[#191919] border border-[#262626] 
-                         px-4 py-3 rounded-md pr-10"
-            />
-            <FiEye
-              className="absolute right-3 top-1/2 -translate-y-1/2 
-                         text-lg opacity-70 cursor-pointer"
-            />
-          </div>
-        </div>
-
-        {/* Property Type */}
-        <div>
-          <label className="block mb-2 text-sm">Property Type</label>
-          <div className="relative">
-            <select
-              className="w-full bg-[#191919] border border-[#262626] 
-                         px-4 py-3 rounded-md appearance-none"
-            >
-              <option>Apartment</option>
-              <option>Villa</option>
-              <option>Studio</option>
-            </select>
-            <FiChevronDown
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"
-              size={20}
-            />
-          </div>
-        </div>
-
-        {/* Visibility */}
-        <div>
-          <label className="block mb-2 text-sm">Visibility</label>
-          <div className="relative">
-            <select
-              className="w-full bg-[#191919] border border-[#262626] 
-                         px-4 py-3 rounded-md appearance-none"
-            >
-              <option>Show</option>
-              <option>Hide</option>
-            </select>
-            <FiChevronDown
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"
-              size={20}
-            />
-          </div>
-        </div>
-
+      {/* Unit Type */}
+      <div className="mt-6">
+        <label className="block mb-2 text-sm">Unit Type</label>
+        <input
+          type="text"
+          placeholder="e.g., 2 BHK Apartment No 51"
+          className="w-full bg-[#191919] border border-[#262626] 
+                     px-4 py-3 rounded-md"
+        />
       </div>
 
       {/* Broker Company */}
