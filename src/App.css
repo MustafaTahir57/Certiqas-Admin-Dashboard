@@ -13,3 +13,40 @@ select {
 .textdelet{
   color:#AA2B2B ;
 }
+.fss{
+  font-size: 32px;
+}
+.textsm{
+  font-size: 14px;
+}
+.fssmall{
+  font-size: 16px;
+  padding: 8px 10px;
+}
+.padd{
+  padding: 17px 18px;
+}
+.widthhh{
+  width: 700px;
+  overflow-x: hidden !important;
+}@media (max-width: 600px) {
+  .tablessss {
+overflow-x: auto;
+width: 100%;
+max-width: 350px;
+  }
+.fss{
+  font-size: 20px;
+}
+.fssmall{
+  font-size: 12px;
+  padding: 3px 7px;
+}
+.textsm{
+  font-size: 12px;
+}
+.padd{
+  padding: 10px 14px;
+  font-size: 11px;
+}
+}
