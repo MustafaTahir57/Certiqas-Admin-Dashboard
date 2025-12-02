@@ -1,10 +1,72 @@
-import { useState } from "react";
+import { useState , useEffect } from "react";
 import BrokersList from "../compounents/BrokersList";
 import DashboardLayout from "../compounents/DashboardLayout";
 import AddBrokerForm from "../compounents/AddBrokerFormModal";
+import ConfirmationModal from "../compounents/ConfirmationModal";
+import { getAllBrokers, deleteBrokerCall } from "../api/broker/brokerServices";
+import toast from "react-hot-toast";
 
 export default function BrokerManagement() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [brokers, setBrokers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedBroker, setSelectedBroker] = useState(null);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [brokerToDelete, setBrokerToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const fetchBrokers = async () => {
+    setLoading(true);
+    try {
+      const data = await getAllBrokers();
+      setBrokers(data);
+    } catch (err) {
+      console.error("Failed to fetch brokers", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchBrokers();
+  }, []);
+
+  const handleEdit = (broker) => {
+    setSelectedBroker(broker);
+    setIsModalOpen(true);
+  };
+
+  const handleDelete = (brokerId) => {
+    setBrokerToDelete(brokerId);
+    setIsDeleteModalOpen(true);
+  };
+
+  const confirmDelete = async () => {
+    if (!brokerToDelete) return;
+    
+    setIsDeleting(true);
+    try {
+      await deleteBrokerCall(brokerToDelete);
+      toast.success("Broker deleted successfully");
+      fetchBrokers();
+      setIsDeleteModalOpen(false);
+      setBrokerToDelete(null);
+    } catch (err) {
+      toast.error(err.message || "Failed to delete broker");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const handleCancelDelete = () => {
+    setIsDeleteModalOpen(false);
+    setBrokerToDelete(null);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedBroker(null);
+  };
 
   return (
     <DashboardLayout>
@@ -20,12 +82,29 @@ export default function BrokerManagement() {
       </div>
 
       {/* Brokers Table */}
-      <BrokersList />
+      <BrokersList 
+        brokers={brokers} 
+        loading={loading}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+      />
 
-      {/* Modal */}
+      {/* Add/Edit Broker Modal */}
       <AddBrokerForm
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={handleCloseModal}
+        onSuccess={fetchBrokers}
+        brokerData={selectedBroker}
+      />
+
+      {/* Delete Confirmation Modal */}
+      <ConfirmationModal
+        isOpen={isDeleteModalOpen}
+        onClose={handleCancelDelete}
+        onConfirm={confirmDelete}
+        title="Delete Broker"
+        message="Are you sure you want to delete this broker? This action cannot be undone."
+        loading={isDeleting}
       />
     </DashboardLayout>
   );

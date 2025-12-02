@@ -3,9 +3,63 @@ import BrokersList from "../compounents/BrokersList";
 import DashboardLayout from "../compounents/DashboardLayout";
 import AddAdminForm from "../compounents/AddAdminFormModal";
 import AdminList from "../compounents/AdminList";
+import ConfirmationModal from "../compounents/ConfirmationModal";
+import { deleteAdmin } from "../api/admin/adminServices";
+import toast from "react-hot-toast";
 
 export default function AdminManagement() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [adminToEdit, setAdminToEdit] = useState(null);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [adminToDelete, setAdminToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const handleAddAdmin = () => {
+    setAdminToEdit(null);
+    setIsModalOpen(true);
+  };
+
+  const handleEditAdmin = (admin) => {
+    setAdminToEdit(admin);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setAdminToEdit(null);
+  };
+
+  const handleAdminUpdated = () => {
+    setRefreshTrigger(prev => prev + 1);
+  };
+
+  const handleDelete = (adminId) => {
+    setAdminToDelete(adminId);
+    setIsDeleteModalOpen(true);
+  };
+
+  const confirmDelete = async () => {
+    if (!adminToDelete) return;
+    
+    setIsDeleting(true);
+    try {
+      await deleteAdmin(adminToDelete);
+      toast.success("Admin deleted successfully");
+      setRefreshTrigger(prev => prev + 1);
+      setIsDeleteModalOpen(false);
+      setAdminToDelete(null);
+    } catch (err) {
+      toast.error(err.message || "Failed to delete admin");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const handleCancelDelete = () => {
+    setIsDeleteModalOpen(false);
+    setAdminToDelete(null);
+  };
 
   return (
     <DashboardLayout>
@@ -13,7 +67,7 @@ export default function AdminManagement() {
       <div className="bg-[#191919] flex justify-between items-center rounded-md border border-[#262626] p-4 mb-5">
         <p style={{color:"#999999"}}>Add Admin To Manage Your Property</p>
         <button
-          onClick={() => setIsModalOpen(true)}
+          onClick={handleAddAdmin}
           className="px-6 py-3 bg-[#002D59] rounded-md hover:bg-[#00407d] transition"
         >
           Add Admin
@@ -21,12 +75,28 @@ export default function AdminManagement() {
       </div>
 
       {/* Brokers Table */}
-      <AdminList />
+      <AdminList 
+        onEdit={handleEditAdmin} 
+        onDelete={handleDelete}
+        refreshTrigger={refreshTrigger} 
+      />
 
-      {/* Modal */}
+      {/* Add/Edit Admin Modal */}
       <AddAdminForm
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={handleCloseModal}
+        adminToEdit={adminToEdit}
+        onAdminUpdated={handleAdminUpdated}
+      />
+
+      {/* Delete Confirmation Modal */}
+      <ConfirmationModal
+        isOpen={isDeleteModalOpen}
+        onClose={handleCancelDelete}
+        onConfirm={confirmDelete}
+        title="Delete Admin"
+        message="Are you sure you want to delete this admin? This action cannot be undone."
+        loading={isDeleting}
       />
     </DashboardLayout>
   );

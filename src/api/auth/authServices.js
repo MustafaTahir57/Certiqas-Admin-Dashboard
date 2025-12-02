@@ -1,4 +1,4 @@
-import { BASE_URL } from "../constants/Environment";
+import { BASE_URL } from "../../constants/Environment";
 
 export const loginCall = async ({ email, password }) => {
   try {
@@ -8,17 +8,19 @@ export const loginCall = async ({ email, password }) => {
       body: JSON.stringify({ email, password }),
     });
 
-    if (!response.ok) {
-      const errData = await response.json();
+    if (!response?.ok) {
+      const errData = await response?.json();
       console.error(errData);
       throw new Error(errData?.message || "Login failed");
     }
 
-    const data = await response.json();
+    const data = await response?.json();
     return data;
-
   } catch (err) {
     console.error("Error", err);
     throw err;
   }
 };
+
+
+

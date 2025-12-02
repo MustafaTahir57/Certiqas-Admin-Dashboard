@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from "react";
 import logo from "../assets/certiqas white 2.svg";
-import { FaEye } from "react-icons/fa";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 import "./login.css";
 import { Link, useNavigate } from "react-router-dom";
-import { loginCall } from "../api/services";
+import { loginCall } from "../api/auth/authServices";
 import toast from "react-hot-toast";
 
 const CertiqasLogin = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const navigate = useNavigate();
 
@@ -24,7 +25,9 @@ const CertiqasLogin = () => {
       navigate("/AddProperty");
     } catch (err) {
       console.error(err);
-      toast.error(err.message || "Login failed. Please check your credentials.");
+      toast.error(
+        err.message || "Login failed. Please check your credentials."
+      );
     } finally {
       setLoading(false);
     }
@@ -62,21 +65,29 @@ const CertiqasLogin = () => {
           </label>
           <div className="relative">
             <input
-              type="password"
+              type={showPassword ? "text" : "password"}
               placeholder="Enter Password"
               className="your-input-class"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <span className="absolute right-3 top-4 cursor-pointer opacity-70">
-              <FaEye width={20.00101089477539} />
+            <span 
+              className="absolute right-3 top-4 cursor-pointer opacity-70 hover:opacity-100 transition-opacity"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? (
+                <FaEyeSlash width={20.00101089477539} />
+              ) : (
+                <FaEye width={20.00101089477539} />
+              )}
             </span>
           </div>
         </div>
 
         <button
           type="submit"
-          className="w-full bg-[#002D59] hover:bg-[#002D59] py-4  rounded-md text-white text-sm tracking-wide hover:bg-blue-800 transition "
+          className="w-full bg-[#002D59] hover:bg-[#002D59] py-4  rounded-md text-white text-sm tracking-wide hover:bg-blue-800 transition disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled={loading}
         >
           {loading ? "Signing In" : "Sign In"}
         </button>
