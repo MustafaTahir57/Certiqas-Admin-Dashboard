@@ -1,7 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
 import { FiEye, FiChevronDown } from "react-icons/fi";
+import BrokerSelectionModal from "./BrokerSelectionModal";
 
 export default function AddPropertyForm() {
+  const [isBrokerModalOpen, setIsBrokerModalOpen] = useState(false);
+  const [selectedBroker, setSelectedBroker] = useState(null);
+
+  const handleBrokerSelect = (broker) => {
+    setSelectedBroker(broker);
+  };
+
   return (
     <div className="w-full text-white pt-6">
 
@@ -175,11 +183,21 @@ export default function AddPropertyForm() {
         <label className="block mb-2 text-sm">Broker Company</label>
         <input
           type="text"
-          placeholder="Enter Broker Company Name"
+          placeholder="Select Broker Company"
+          value={selectedBroker ? selectedBroker.brokerName : ""}
+          onClick={() => setIsBrokerModalOpen(true)}
+          readOnly
           className="w-full bg-[#191919] border border-[#262626] 
-                     px-4 py-3 rounded-md"
+                     px-4 py-3 rounded-md cursor-pointer"
         />
       </div>
+
+      {/* Broker Selection Modal */}
+      <BrokerSelectionModal
+        isOpen={isBrokerModalOpen}
+        onClose={() => setIsBrokerModalOpen(false)}
+        onSelect={handleBrokerSelect}
+      />
 
       {/* Mint Button */}
       <div className="flex justify-end mt-8">
