@@ -170,6 +170,17 @@ export default function AddPropertyForm() {
 
       </div>
 
+      {/* Broker Company */}
+      <div className="mt-6">
+        <label className="block mb-2 text-sm">Broker Company</label>
+        <input
+          type="text"
+          placeholder="Enter Broker Company Name"
+          className="w-full bg-[#191919] border border-[#262626] 
+                     px-4 py-3 rounded-md"
+        />
+      </div>
+
       {/* Mint Button */}
       <div className="flex justify-end mt-8">
         <button

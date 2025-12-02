@@ -1,21 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import { FiCopy } from "react-icons/fi";
-import PropertyModal from "./PropertyModal";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
 
 export default function PropertyCardGrid() {
-   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedProperty, setSelectedProperty] = useState(null);
-
-  const openModal = (property) => {
-    setSelectedProperty(property);
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setSelectedProperty(null);
-    setIsModalOpen(false);
-  };
   const properties = [
     {
       id: "PROP-6721",
@@ -80,7 +67,6 @@ export default function PropertyCardGrid() {
   ];
 
   return (
-    <>
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-8 p-6">
         {properties.map((p, i) => (
           <div
@@ -117,25 +103,9 @@ export default function PropertyCardGrid() {
                 <p><span style={{color:"#999999"}}>City:</span> {p.city}</p>
                 <p><span style={{color:"#999999"}}>Broker:</span> {p.broker}</p>
               </div>
-
-              {/* Open Modal Button */}
-              <button
-                onClick={() => openModal(p)}
-                className="w-full bg-[#002D59] hover:bg-[#034B9D] mt-6 py-3 rounded-md"
-              >
-                {p.broker === "--" ? "Assign Broker" : "Change Broker"}
-              </button>
             </div>
           </div>
         ))}
       </div>
-
-      {/* MODAL */}
-      <PropertyModal
-        isOpen={isModalOpen}
-        onClose={closeModal}
-        property={selectedProperty}
-      />
-    </>
   );
 }
