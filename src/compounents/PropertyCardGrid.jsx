@@ -1,107 +1,89 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { FiCopy } from "react-icons/fi";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
+import { getAllProperties } from "../api/property/propertyServices";
+import toast from "react-hot-toast";
+import Loader from "./Loader";
 
 export default function PropertyCardGrid() {
-  const properties = [
-    {
-      id: "PROP-6721",
-      title: "Seaside Serenity Villa",
-      owner: "0x77cE..ab54",
-      ownership: "Freehold",
-      type: "Apartment",
-      visibility: "Show",
-      city: "London",
-      country: "UK",
-      address: "5th Street, H#45",
-      broker: "--",
-      image:
-        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200",
-      verified: true,
-    },
-    {
-      id: "PROP-6721",
-      title: "Seaside Serenity Villa",
-      owner: "0x77cE..ab54",
-      ownership: "Freehold",
-      type: "Apartment",
-      visibility: "Show",
-      city: "London",
-      country: "UK",
-      address: "5th Street, H#45",
-      broker: "John",
-      image:
-        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200",
-      verified: true,
-    },
-    {
-      id: "PROP-6721",
-      title: "Seaside Serenity Villa",
-      owner: "0x77cE..ab54",
-      ownership: "Freehold",
-      type: "Apartment",
-      visibility: "Show",
-      city: "London",
-      country: "UK",
-      address: "5th Street, H#45",
-      broker: "--",
-      image:
-        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200",
-      verified: true,
-    },
-    {
-      id: "PROP-6721",
-      title: "Seaside Serenity Villa",
-      owner: "0x77cE..ab54",
-      ownership: "Freehold",
-      type: "Apartment",
-      visibility: "Show",
-      city: "London",
-      country: "UK",
-      address: "5th Street, H#45",
-      broker: "John",
-      image:
-        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200",
-      verified: true,
-    },
-  ];
+  const [properties, setProperties] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    fetchProperties();
+  }, []);
+
+  const fetchProperties = async () => {
+    try {
+      setIsLoading(true);
+      const response = await getAllProperties();
+      setProperties(response.properties || []);
+    } catch (error) {
+      toast.error(error.message || "Failed to load properties");
+      setProperties([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  if (isLoading) {
+    return <Loader name="Properties" />;
+  }
+
+  if (properties.length === 0) {
+    return (
+      <div className="flex justify-center items-center w-full">
+        <div className="w-full max-w-6xl bg-[#191919] p-6 rounded-xl shadow-xl">
+          <h1 className="text-xl mb-6 font-medium text-white">Properties List</h1>
+          <div className="flex flex-col items-center justify-center py-16">
+            <p className="text-gray-400 text-sm">No properties found</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-8 p-6">
-        {properties.map((p, i) => (
+        {properties.map((property) => (
           <div
-            key={i}
+            key={property._id}
             className="bg-[#0F0F0F] p-6 border border-[#1C1C1C] rounded-xl shadow-lg"
           >
             <img
-              src={p.image}
-              alt={p.title}
+              src={property.imageUrl}
+              alt={property.projectName}
               className="w-full h-56 object-cover rounded-xl mb-3"
             />
 
             <div>
               <div className="flex justify-between">
-                <h2 className="font-semibold text-lg">{p.title}</h2>
+                <h2 className="font-semibold text-lg">{property.projectName}</h2>
 
-                {p.verified && (
-                  <span className="text-xs flex items-center gap-1 bg-[#05C16833] text-green-400 px-3 py-1 rounded-sm border border-[#05C16833]">
-                    
-                    <RiVerifiedBadgeFill/> Verified
-                  </span>
-                )}
+                <span className="text-xs flex items-center gap-1 bg-[#05C16833] text-green-400 px-3 py-1 rounded-sm border border-[#05C16833]">
+                  <RiVerifiedBadgeFill/> Verified
+                </span>
               </div>
 
               {/* Details */}
-              <div className="mt-4  text-gray-300 space-y-1"  style={{fontSize:"16px"}}>
-                <p><span style={{color:"#999999"}}>ID:</span>  {p.id}</p>
+              <div className="mt-4 text-gray-300 space-y-1" style={{fontSize:"16px"}}>
+                <p><span style={{color:"#999999"}}>Property ID:</span> {property.propertyId}</p>
+                <p><span style={{color:"#999999"}}>RERA Permit:</span> {property.reraPermit}</p>
+                <p><span style={{color:"#999999"}}>Developer:</span> {property.developerName}</p>
+                <p><span style={{color:"#999999"}}>Unit Type:</span> {property.unitType}</p>
+                <p><span style={{color:"#999999"}}>Location:</span> {property.location}</p>
+                <p><span style={{color:"#999999"}}>Broker:</span> {property.brokerCompany}</p>
                 <p className="flex gap-2 items-center">
-                 <span style={{color:"#999999"}}>Owner:</span>  {p.owner} <FiCopy className="opacity-60 cursor-pointer" />
+                  <span style={{color:"#999999"}}>Transaction:</span> 
+                  <span className="truncate max-w-[200px]">{property.mintTransactionHash.slice(0, 10)}...{property.mintTransactionHash.slice(-8)}</span>
+                  <FiCopy 
+                    className="opacity-60 cursor-pointer hover:opacity-100 transition-opacity" 
+                    onClick={() => {
+                      navigator.clipboard.writeText(property.mintTransactionHash);
+                      toast.success("Transaction hash copied!");
+                    }}
+                  />
                 </p>
-                <p><span style={{color:"#999999"}}>Ownership:</span> {p.ownership}</p>
-                <p><span style={{color:"#999999"}}>Type:</span> {p.type}</p>
-                <p><span style={{color:"#999999"}}>Visibility:</span> {p.visibility}</p>
-                <p><span style={{color:"#999999"}}>City:</span> {p.city}</p>
-                <p><span style={{color:"#999999"}}>Broker:</span> {p.broker}</p>
               </div>
             </div>
           </div>
