@@ -64,11 +64,11 @@ export default function AdminManagement() {
   return (
     <DashboardLayout>
       {/* Top Button */}
-      <div className="bg-[#191919] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 rounded-md border border-[#262626] p-3 sm:p-4 mb-5">
-        <p className="text-sm sm:text-base" style={{color:"#999999"}}>Add Admin To Manage Your Property</p>
+      <div className="bg-[#191919] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-3 rounded-md border border-[#262626] p-2 sm:p-4 mb-4 sm:mb-5 mx-2 sm:mx-0">
+        <p className="text-xs sm:text-base" style={{color:"#999999"}}>Add Admin To Manage Your Property</p>
         <button
           onClick={handleAddAdmin}
-          className="px-4 sm:px-6 py-2 sm:py-3 bg-[#002D59] rounded-md hover:bg-[#00407d] transition text-sm sm:text-base whitespace-nowrap w-full sm:w-auto"
+          className="px-3 sm:px-6 py-1.5 sm:py-3 bg-[#002D59] rounded-md hover:bg-[#00407d] transition text-xs sm:text-base whitespace-nowrap w-full sm:w-auto"
         >
           Add Admin
         </button>
