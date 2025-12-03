@@ -30,37 +30,36 @@ export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
   }
 
   return (
-    <div className="flex justify-center items-center w-full px-2 sm:px-0">
-      <div className="w-full bg-[#191919] p-2 sm:p-8 rounded-xl shadow-xl">
-        <h1 className="text-base sm:text-xl mb-3 sm:mb-6 font-medium text-white px-1 sm:px-0">Admin List</h1>
+    <div className="flex justify-center items-center w-full px-1 sm:px-0">
+      <div className="w-full bg-[#191919] p-3 sm:p-8 rounded-xl shadow-xl">
+        <h1 className="text-sm sm:text-xl mb-3 sm:mb-6 font-medium text-white">Admin List</h1>
 
-        <div className="tablessss">
+        <div className="overflow-x-auto">
           <table
-            className="w-full text-left text-gray-300 border-collapse min-w-[520px]"
-            style={{ fontSize: "12px" }}
+            className="w-full text-left text-gray-300 border-collapse min-w-[400px]"
           >
             {/* Table Header */}
             <thead>
-              <tr className="bg-[#1c1c1c] text-xs sm:text-sm">
-                <th className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">Name</th>
-                <th className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">Email</th>
-                <th className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">Role</th>
-                <th className="p-1.5 sm:py-4 sm:px-6 text-center whitespace-nowrap">Actions</th>
+              <tr className="bg-[#1c1c1c] text-[11px] sm:text-sm">
+                <th className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">Name</th>
+                <th className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">Email</th>
+                <th className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">Role</th>
+                <th className="py-2 px-2 sm:py-4 sm:px-6 text-center whitespace-nowrap">Actions</th>
               </tr>
             </thead>
 
             {/* Table Body */}
-            <tbody className="text-xs sm:text-sm">
+            <tbody className="text-[11px] sm:text-sm">
               {admin?.map((b, i) => (
                 <tr
                   key={i}
                   className="border-b border-gray-800 hover:bg-[#151515]"
                 >
-                  <td className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">{b?.name}</td>
-                  <td className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">{b?.email}</td>
-                  <td className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">{b?.role}</td>
+                  <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.name}</td>
+                  <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.email}</td>
+                  <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.role}</td>
 
-                  <td className="p-1.5 sm:py-4 sm:px-6">
+                  <td className="py-2 px-2 sm:py-4 sm:px-6">
                     <div className="flex gap-1 sm:gap-3 justify-center flex-nowrap">
                       <button
                         className="px-2 sm:px-5 py-1 sm:py-2 border border-[#C7A762] text-white rounded-md hover:bg-[#C7A762] hover:text-black transition whitespace-nowrap text-[10px] sm:text-sm"
