@@ -9,36 +9,36 @@ export default function BrokersList({ brokers, loading, onEdit, onDelete }) {
     );
   }
   return (
-    <div className="flex justify-center items-center w-full px-2 sm:px-0">
-      <div className="w-full bg-[#191919] p-2 sm:p-8 rounded-xl shadow-xl">
-        <h1 className="text-base sm:text-xl mb-3 sm:mb-6 font-medium text-white px-1 sm:px-0">Brokers List</h1>
+    <div className="flex justify-center items-center w-full px-1 sm:px-0">
+      <div className="w-full bg-[#191919] p-3 sm:p-8 rounded-xl shadow-xl">
+        <h1 className="text-sm sm:text-xl mb-3 sm:mb-6 font-medium text-white">Brokers List</h1>
 
-        <div className="tablessss">
-          <table className="text-left w-full text-gray-300 border-collapse min-w-[520px]" style={{ fontSize: "12px" }}>
+        <div className="overflow-x-auto">
+          <table className="text-left w-full text-gray-300 border-collapse min-w-[450px]">
             {/* Table Header */}
             <thead>
-              <tr className="bg-[#1c1c1c] text-xs sm:text-sm">
-                <th className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">Name</th>
-                <th className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">Email</th>
-                <th className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">Contact</th>
-                <th className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">Created At</th>
-                <th className="p-1.5 sm:py-4 sm:px-6 text-center whitespace-nowrap">Actions</th>
+              <tr className="bg-[#1c1c1c] text-[11px] sm:text-sm">
+                <th className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">Name</th>
+                <th className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">Email</th>
+                <th className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">Contact</th>
+                <th className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">Created At</th>
+                <th className="py-2 px-2 sm:py-4 sm:px-6 text-center whitespace-nowrap">Actions</th>
               </tr>
             </thead>
 
             {/* Table Body */}
-            <tbody className="text-xs sm:text-sm">
+            <tbody className="text-[11px] sm:text-sm">
               {brokers?.map((b, i) => (
                 <tr
                   key={i}
                   className="border-b border-gray-800 hover:bg-[#151515]"
                 >
-                  <td className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">{b?.brokerName}</td>
-                  <td className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">{b?.brokerEmail}</td>
-                  <td className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">{b?.contactNo}</td>
-                  <td className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">{formatDate(b?.createdAt)}</td>
+                  <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.brokerName}</td>
+                  <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.brokerEmail}</td>
+                  <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.contactNo}</td>
+                  <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{formatDate(b?.createdAt)}</td>
 
-                  <td className="p-1.5 sm:py-4 sm:px-6">
+                  <td className="py-2 px-2 sm:py-4 sm:px-6">
                     <div className="flex gap-1 sm:gap-3 justify-center flex-nowrap">
                       <button
                         onClick={() => onEdit(b)}
