@@ -9,20 +9,20 @@ export default function BrokersList({ brokers, loading, onEdit, onDelete }) {
     );
   }
   return (
-    <div className="flex justify-center items-center  w-full px-2 sm:px-0">
-      <div className="w-full max-w-6xl bg-[#191919] p-2 sm:p-6 rounded-xl shadow-xl">
+    <div className="flex justify-center items-center w-full px-2 sm:px-0">
+      <div className="w-full bg-[#191919] p-2 sm:p-8 rounded-xl shadow-xl">
         <h1 className="text-base sm:text-xl mb-3 sm:mb-6 font-medium text-white px-1 sm:px-0">Brokers List</h1>
 
         <div className="tablessss">
-          <table className="text-left widthhh text-gray-300 border-collapse " style={{ fontSize: "12px" }}>
+          <table className="text-left w-full text-gray-300 border-collapse min-w-[520px]" style={{ fontSize: "12px" }}>
             {/* Table Header */}
             <thead>
               <tr className="bg-[#1c1c1c] text-xs sm:text-sm">
-                <th className="p-1.5 sm:p-4 whitespace-nowrap">Name</th>
-                <th className="p-1.5 sm:p-4 whitespace-nowrap">Email</th>
-                <th className="p-1.5 sm:p-4 whitespace-nowrap">Contact</th>
-                <th className="p-1.5 sm:p-4 whitespace-nowrap">Created At</th>
-                <th className="p-1.5 sm:p-4 text-center whitespace-nowrap">Actions</th>
+                <th className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">Name</th>
+                <th className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">Email</th>
+                <th className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">Contact</th>
+                <th className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">Created At</th>
+                <th className="p-1.5 sm:py-4 sm:px-6 text-center whitespace-nowrap">Actions</th>
               </tr>
             </thead>
 
@@ -33,23 +33,23 @@ export default function BrokersList({ brokers, loading, onEdit, onDelete }) {
                   key={i}
                   className="border-b border-gray-800 hover:bg-[#151515]"
                 >
-                  <td className="p-1.5 sm:p-4 whitespace-nowrap">{b?.brokerName}</td>
-                  <td className="p-1.5 sm:p-4 whitespace-nowrap">{b?.brokerEmail}</td>
-                  <td className="p-1.5 sm:p-4 whitespace-nowrap">{b?.contactNo}</td>
-                  <td className="p-1.5 sm:p-4 whitespace-nowrap">{formatDate(b?.createdAt)}</td>
+                  <td className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">{b?.brokerName}</td>
+                  <td className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">{b?.brokerEmail}</td>
+                  <td className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">{b?.contactNo}</td>
+                  <td className="p-1.5 sm:py-4 sm:px-6 whitespace-nowrap">{formatDate(b?.createdAt)}</td>
 
-                  <td className="p-1.5 sm:p-4">
-                    <div className="flex gap-1 sm:gap-2 justify-center flex-nowrap">
+                  <td className="p-1.5 sm:py-4 sm:px-6">
+                    <div className="flex gap-1 sm:gap-3 justify-center flex-nowrap">
                       <button
                         onClick={() => onEdit(b)}
-                        className="px-2 sm:px-4 py-1 sm:py-2 border border-[#C7A762] text-white rounded-md hover:bg-[#C7A762] hover:text-black transition whitespace-nowrap text-[10px] sm:text-sm"
+                        className="px-2 sm:px-5 py-1 sm:py-2 border border-[#C7A762] text-white rounded-md hover:bg-[#C7A762] hover:text-black transition whitespace-nowrap text-[10px] sm:text-sm"
                       >
                         Edit
                       </button>
 
                       <button
                         onClick={() => onDelete(b._id)}
-                        className="px-2 sm:px-4 py-1 sm:py-2 border border-[#AA2B2B] textdelet rounded-md hover:bg-[#AA2B2B] hover:text-white transition whitespace-nowrap text-[10px] sm:text-sm"
+                        className="px-2 sm:px-5 py-1 sm:py-2 border border-[#AA2B2B] textdelet rounded-md hover:bg-[#AA2B2B] hover:text-white transition whitespace-nowrap text-[10px] sm:text-sm"
                       >
                         Delete
                       </button>
