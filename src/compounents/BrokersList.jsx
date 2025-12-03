@@ -9,11 +9,11 @@ export default function BrokersList({ brokers, loading, onEdit, onDelete }) {
     );
   }
   return (
-    <div className="flex justify-center items-center w-full px-2 sm:px-0">
-      <div className="w-full bg-[#191919] p-2 sm:p-8 rounded-xl shadow-xl">
+    <div className="flex justify-center items-center w-full px-2 sm:px-0 max-w-[100vw] sm:max-w-none overflow-hidden">
+      <div className="w-full bg-[#191919] p-2 sm:p-8 rounded-xl shadow-xl max-w-[calc(100vw-16px)] sm:max-w-none">
         <h1 className="text-base sm:text-xl mb-2 sm:mb-6 font-medium text-white">Brokers List</h1>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto max-w-full">
           <table className="text-left w-full text-gray-300 border-collapse min-w-[420px]">
             {/* Table Header */}
             <thead>
