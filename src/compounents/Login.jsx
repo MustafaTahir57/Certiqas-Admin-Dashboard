@@ -21,6 +21,7 @@ const CertiqasLogin = () => {
     try {
       const data = await loginCall({ email, password });
       localStorage.setItem("token", data?.token);
+      localStorage.setItem("name", data?.user?.name);
       toast.success("Login successful! Welcome back.");
       navigate("/AddProperty");
     } catch (err) {

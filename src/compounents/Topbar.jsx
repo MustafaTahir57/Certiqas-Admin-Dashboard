@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 export default function Topbar({ setOpen }) {
   const navigate = useNavigate()
+  const name = localStorage.getItem("name");
   const handleLogout = () => {
     localStorage.removeItem("token");
     navigate("/");
@@ -18,7 +19,7 @@ export default function Topbar({ setOpen }) {
       </button>
       <div className="flex justify-between items-center">
         <div className="">
-          <h2 className=" font-semibold fss" >Welcome back, John</h2>
+          <h2 className=" font-semibold fss" >Welcome back, {name ?? "Mahi"}</h2>
           <p className="textsm text-gray-400">
             Measure your advertising ROI and report website traffic.
           </p></div>
