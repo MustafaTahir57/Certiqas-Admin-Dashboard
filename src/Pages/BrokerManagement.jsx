@@ -71,7 +71,7 @@ export default function BrokerManagement() {
   return (
     <DashboardLayout>
       {/* Top Button */}
-      <div className="bg-[#191919] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-3 rounded-md border border-[#262626] p-2 sm:p-4 mb-4 sm:mb-5 mx-2 sm:mx-0">
+      <div className="bg-[#191919] flex flex-col sm:flex-row justify-between items-start  sm:items-center gap-2 sm:gap-3 rounded-md border border-[#262626] p-2 sm:p-4 mb-4 sm:mb-5  sm:mx-0">
         <p className="text-xs sm:text-base" style={{color:"#999999"}}>Add Brokers To Manage Your Property</p>
         <button
           onClick={() => setIsModalOpen(true)}

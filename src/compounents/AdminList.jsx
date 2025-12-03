@@ -30,7 +30,7 @@ export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
   }
 
   return (
-    <div className="flex justify-center items-center w-full px-1 sm:px-0">
+    <div className="flex justify-center items-center w-full  sm:px-0">
       <div className="w-full bg-[#191919] p-3 sm:p-8 rounded-xl shadow-xl">
         <h1 className="text-sm sm:text-xl mb-3 sm:mb-6 font-medium text-white">Admin List</h1>
 
