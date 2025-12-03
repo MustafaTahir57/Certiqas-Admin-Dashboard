@@ -9,12 +9,12 @@ export default function BrokersList({ brokers, loading, onEdit, onDelete }) {
     );
   }
   return (
-    <div className="flex justify-center items-center w-full px-2 sm:px-0">
+    <div className="flex justify-center items-center  w-full px-2 sm:px-0">
       <div className="w-full max-w-6xl bg-[#191919] p-2 sm:p-6 rounded-xl shadow-xl">
         <h1 className="text-base sm:text-xl mb-3 sm:mb-6 font-medium text-white px-1 sm:px-0">Brokers List</h1>
 
-        <div className="overflow-x-auto -mx-2 sm:mx-0">
-          <table className="w-full text-left text-gray-300 border-collapse min-w-[580px]" style={{ fontSize: "12px" }}>
+        <div className="tablessss">
+          <table className="text-left widthhh text-gray-300 border-collapse " style={{ fontSize: "12px" }}>
             {/* Table Header */}
             <thead>
               <tr className="bg-[#1c1c1c] text-xs sm:text-sm">

@@ -34,9 +34,9 @@ export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
       <div className="w-full max-w-6xl bg-[#191919] p-2 sm:p-6 rounded-xl shadow-xl">
         <h1 className="text-base sm:text-xl mb-3 sm:mb-6 font-medium text-white px-1 sm:px-0">Admin List</h1>
 
-        <div className="overflow-x-auto -mx-2 sm:mx-0">
+        <div className="tablessss">
           <table
-            className="w-full text-left text-gray-300 border-collapse min-w-[520px]"
+            className="widthhh text-left text-gray-300 border-collapse min-w-[520px]"
             style={{ fontSize: "12px" }}
           >
             {/* Table Header */}

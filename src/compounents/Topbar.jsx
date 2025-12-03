@@ -18,13 +18,13 @@ export default function Topbar({ setOpen }) {
       </button>
       <div className="flex justify-between items-center">
         <div className="">
-          <h2 className=" font-semibold" style={{ fontSize: "32px" }}>Welcome back, John</h2>
-          <p className="text-sm text-gray-400">
+          <h2 className=" font-semibold fss" >Welcome back, John</h2>
+          <p className="textsm text-gray-400">
             Measure your advertising ROI and report website traffic.
           </p></div>
 
 
-        <button className="px-4 py-2 border border-red-600 text-red-600 rounded-md hover:bg-red-600 hover:text-white transition" onClick={handleLogout}>
+        <button className=" border border-red-600 text-red-600  rounded-md hover:bg-red-600 hover:text-white transition fssmall" onClick={handleLogout}>
           Log Out
         </button>
       </div>

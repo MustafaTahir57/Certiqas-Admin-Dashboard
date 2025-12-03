@@ -111,7 +111,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
         <button 
           type="button"
           onClick={() => document.getElementById('documentInput').click()}
-          className="px-6 py-4 border border-[#703BF7] rounded-md 
+          className="padd border border-[#703BF7] rounded-md 
                      hover:bg-[#703BF7] transition"
         >
           Upload Documents

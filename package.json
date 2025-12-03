@@ -9,7 +9,6 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "build:dev": "vite build --mode development"
-
   },
   "dependencies": {
     "dayjs": "^1.11.19",
