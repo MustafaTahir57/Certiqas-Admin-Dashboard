@@ -5,12 +5,15 @@ import "./login.css";
 import { Link, useNavigate } from "react-router-dom";
 import { loginCall } from "../api/auth/authServices";
 import toast from "react-hot-toast";
+import { useSetRecoilState } from "recoil";
+import { authAtom } from "../state/authState";
 
 const CertiqasLogin = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const setAuth = useSetRecoilState(authAtom);
 
   const navigate = useNavigate();
 
@@ -20,8 +23,11 @@ const CertiqasLogin = () => {
 
     try {
       const data = await loginCall({ email, password });
-      localStorage.setItem("token", data?.token);
-      localStorage.setItem("name", data?.user?.name);
+      setAuth({
+        token: data?.token,
+        role: data?.user?.role,
+        user: data?.user,
+      });
       toast.success("Login successful! Welcome back.");
       navigate("/AddProperty");
     } catch (err) {
@@ -72,7 +78,7 @@ const CertiqasLogin = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <span 
+            <span
               className="absolute right-3 top-4 cursor-pointer opacity-70 hover:opacity-100 transition-opacity"
               onClick={() => setShowPassword(!showPassword)}
             >

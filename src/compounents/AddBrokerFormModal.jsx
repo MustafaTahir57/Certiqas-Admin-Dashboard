@@ -4,6 +4,8 @@ import toast from "react-hot-toast";
 import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import "./phoneInput.css";
+import { useRecoilValue } from "recoil";
+import { authAtom } from "../state/authState";
 
 export default function AddBrokerForm({ isOpen, onClose, onSuccess, brokerData = null }) {
   const [brokerName, setBrokerName] = useState("");
@@ -12,6 +14,7 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess, brokerData =
   const [loading, setLoading] = useState(false);
   const [emailError, setEmailError] = useState("");
   const [phoneError, setPhoneError] = useState("");
+  const auth = useRecoilValue(authAtom)
 
   const isEditMode = !!brokerData;
 
@@ -76,10 +79,10 @@ export default function AddBrokerForm({ isOpen, onClose, onSuccess, brokerData =
     setLoading(true);
     try {
       if (isEditMode) {
-        await updateBrokerCall(brokerData._id, { brokerName, brokerEmail, contactNo });
+        await updateBrokerCall(brokerData._id, { brokerName, brokerEmail, contactNo } , auth?.token);
         toast.success("Broker updated successfully");
       } else {
-        await createBrokerCall({ brokerName, brokerEmail, contactNo });
+        await createBrokerCall({ brokerName, brokerEmail, contactNo }, auth?.token);
         toast.success("Broker created successfully");
       }
       setBrokerName("");

@@ -4,10 +4,13 @@ import { RiVerifiedBadgeFill } from "react-icons/ri";
 import { getAllProperties } from "../api/property/propertyServices";
 import toast from "react-hot-toast";
 import Loader from "./Loader";
+import { useRecoilValue } from "recoil";
+import { authAtom } from "../state/authState";
 
 export default function PropertyCardGrid() {
   const [properties, setProperties] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+    const auth = useRecoilValue(authAtom)
 
   useEffect(() => {
     fetchProperties();
@@ -16,7 +19,7 @@ export default function PropertyCardGrid() {
   const fetchProperties = async () => {
     try {
       setIsLoading(true);
-      const response = await getAllProperties();
+      const response = await getAllProperties(auth?.token);
       setProperties(response.properties || []);
     } catch (error) {
       toast.error(error.message || "Failed to load properties");

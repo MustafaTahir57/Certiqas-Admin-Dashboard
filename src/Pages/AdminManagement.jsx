@@ -6,6 +6,8 @@ import AdminList from "../compounents/AdminList";
 import ConfirmationModal from "../compounents/ConfirmationModal";
 import { deleteAdmin } from "../api/admin/adminServices";
 import toast from "react-hot-toast";
+import { useRecoilValue } from "recoil";
+import { authAtom } from "../state/authState";
 
 export default function AdminManagement() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -14,6 +16,7 @@ export default function AdminManagement() {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [adminToDelete, setAdminToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const auth = useRecoilValue(authAtom)
 
   const handleAddAdmin = () => {
     setAdminToEdit(null);
@@ -44,8 +47,8 @@ export default function AdminManagement() {
     
     setIsDeleting(true);
     try {
-      await deleteAdmin(adminToDelete);
-      toast.success("Admin deleted successfully");
+      await deleteAdmin(adminToDelete , auth?.token);
+      toast.success("Developer deleted successfully");
       setRefreshTrigger(prev => prev + 1);
       setIsDeleteModalOpen(false);
       setAdminToDelete(null);
@@ -65,12 +68,12 @@ export default function AdminManagement() {
     <DashboardLayout>
       {/* Top Button */}
       <div className="bg-[#191919] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-3 rounded-md border border-[#262626] p-2 sm:p-4 mb-4 sm:mb-5  sm:mx-0">
-        <p className="text-xs sm:text-base" style={{color:"#999999"}}>Add Admin To Manage Your Property</p>
+        <p className="text-xs sm:text-base" style={{color:"#999999"}}>Add Developer To Manage Your Property</p>
         <button
           onClick={handleAddAdmin}
           className="px-3 sm:px-6 py-1.5 sm:py-3 bg-[#002D59] rounded-md hover:bg-[#00407d] transition text-xs sm:text-base whitespace-nowrap w-full sm:w-auto"
         >
-          Add Admin
+          Add Developer
         </button>
       </div>
 
@@ -81,7 +84,7 @@ export default function AdminManagement() {
         refreshTrigger={refreshTrigger} 
       />
 
-      {/* Add/Edit Admin Modal */}
+      {/* Add/Edit Developer Modal */}
       <AddAdminForm
         isOpen={isModalOpen}
         onClose={handleCloseModal}
@@ -94,7 +97,7 @@ export default function AdminManagement() {
         isOpen={isDeleteModalOpen}
         onClose={handleCancelDelete}
         onConfirm={confirmDelete}
-        title="Delete Admin"
+        title="Delete Developer"
         message="Are you sure you want to delete this admin? This action cannot be undone."
         loading={isDeleting}
       />

@@ -3,11 +3,14 @@ import BrokerSelectionModal from "./BrokerSelectionModal";
 import { createProperty } from "../api/property/propertyServices";
 import toast from "react-hot-toast";
 import Loader from "./Loader";
+import { useRecoilValue } from "recoil";
+import { authAtom } from "../state/authState";
 
 export default function AddPropertyForm({ propertyImage, propertyDocument }) {
   const [isBrokerModalOpen, setIsBrokerModalOpen] = useState(false);
   const [selectedBroker, setSelectedBroker] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+    const auth = useRecoilValue(authAtom)
   
   const [formData, setFormData] = useState({
     reraPermit: "",
@@ -70,7 +73,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
       submitData.append("brokerCompany", selectedBroker.brokerName);
       submitData.append("description", formData.description);
 
-      await createProperty(submitData);
+      await createProperty(submitData , auth?.token);
       toast.success("Property NFT created successfully!");
       
       // Reset form

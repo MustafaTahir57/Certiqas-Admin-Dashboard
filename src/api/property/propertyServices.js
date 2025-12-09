@@ -1,8 +1,7 @@
 import { BASE_URL } from "../../constants/Environment";
 
-export const createProperty = async (formData) => {
+export const createProperty = async (formData , token) => {
   try {
-    const token = localStorage.getItem("token");
     if (!token) {
       throw new Error("Authentication token not found");
     }
@@ -26,9 +25,8 @@ export const createProperty = async (formData) => {
   }
 };
 
-export const getAllProperties = async () => {
+export const getAllProperties = async (token) => {
   try {
-    const token = localStorage.getItem("token");
     if (!token) {
       throw new Error("Authentication token not found");
     }

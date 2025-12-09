@@ -1,16 +1,20 @@
 import { useState, useEffect } from "react";
 import { getAllAdmins, deleteAdmin } from "../api/admin/adminServices";
+import { useRecoilValue } from "recoil";
+import { authAtom } from "../state/authState";
 import toast from "react-hot-toast";
 import Loader from "./Loader";
 export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
   const [admin, setAdmin] = useState([]);
   const [loading, setLoading] = useState(true);
+  const auth = useRecoilValue(authAtom)  
 
   useEffect(() => {
     const fetchAdmins = async () => {
       setLoading(true);
       try {
-        const data = await getAllAdmins();
+        const data = await getAllAdmins(auth?.token);
+        console.log("data", data)
         setAdmin(data);
       } catch (err) {
         console.error(err);
@@ -32,7 +36,7 @@ export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
   return (
     <div className="flex justify-center items-center w-full  sm:px-0">
       <div className="w-full bg-[#191919]  sm:p-8 rounded-xl shadow-xl">
-        <h1 className="text-sm sm:text-xl mb-3 sm:mb-6 font-medium text-white p-2">Admin List</h1>
+        <h1 className="text-sm sm:text-xl mb-3 sm:mb-6 font-medium text-white p-2">Developer List</h1>
 
         <div className="overflow-x-auto">
           <table
@@ -43,6 +47,7 @@ export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
               <tr className="bg-[#1c1c1c] text-[11px] sm:text-sm">
                 <th className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">Name</th>
                 <th className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">Email</th>
+                <th className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">Company Name</th>
                 <th className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">Role</th>
                 <th className="py-2 px-2 sm:py-4 sm:px-6 text-center whitespace-nowrap">Actions</th>
               </tr>
@@ -57,6 +62,7 @@ export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
                 >
                   <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.name}</td>
                   <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.email}</td>
+                  <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.companyName || "nova"}</td>
                   <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.role}</td>
 
                   <td className="py-2 px-2 sm:py-4 sm:px-6">

@@ -2,10 +2,15 @@ import React, { useState, useEffect } from "react";
 import { getAllBrokers } from "../api/broker/brokerServices";
 import toast from "react-hot-toast";
 import Loader from "./Loader";
+import { useRecoilValue } from "recoil";
+import { authAtom } from "../state/authState";
 
 export default function BrokerSelectionModal({ isOpen, onClose, onSelect }) {
   const [brokers, setBrokers] = useState([]);
   const [loading, setLoading] = useState(false);
+    const auth = useRecoilValue(authAtom)
+
+    console.log("auth", auth)
 
   useEffect(() => {
     if (isOpen) {
@@ -16,7 +21,7 @@ export default function BrokerSelectionModal({ isOpen, onClose, onSelect }) {
   const fetchBrokers = async () => {
     setLoading(true);
     try {
-      const data = await getAllBrokers();
+      const data = await getAllBrokers(auth?.token);
       setBrokers(data);
     } catch (error) {
       toast.error("Failed to load brokers");

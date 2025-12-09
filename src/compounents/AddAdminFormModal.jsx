@@ -2,13 +2,17 @@
 import { useState, useEffect } from "react";
 import { createAdminCall, updateAdmin } from "../api/admin/adminServices";
 import toast from "react-hot-toast";
+import { useRecoilValue } from "recoil";
+import { authAtom } from "../state/authState";
 
 export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpdated }) {
   if (!isOpen) return null;
+  const auth = useRecoilValue(authAtom)
   
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    company:"",
     password: ""
   });
   const [isLoading, setIsLoading] = useState(false);
@@ -19,11 +23,12 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
       setFormData({
         name: adminToEdit.name || "",
         email: adminToEdit.email || "",
+        company: adminToEdit.company || "",
         password: ""
       });
       setEmailError("");
     } else {
-      setFormData({ name: "", email: "", password: "" });
+      setFormData({ name: "", email: "", company: "", password: "" });
       setEmailError("");
     }
   }, [adminToEdit]);
@@ -47,8 +52,8 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    if (!formData.name.trim() || !formData.email.trim()) {
-      toast.error("Name and email are required");
+    if (!formData.name.trim() || !formData.email.trim() || !formData.company.trim()) {
+      toast.error("Name , email and company are required");
       return;
     }
 
@@ -65,15 +70,15 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
     setIsLoading(true);
     try {
       if (adminToEdit) {
-        await updateAdmin(adminToEdit._id, formData);
-        toast.success("Admin updated successfully");
+        await updateAdmin(adminToEdit._id, formData , auth?.token);
+        toast.success("Developer updated successfully");
         if (onAdminUpdated) onAdminUpdated();
       } else {
-        await createAdminCall(formData);
-        toast.success("Admin created successfully");
+        await createAdminCall(formData , auth?.token);
+        toast.success("Developer created successfully");
         onAdminUpdated();
       }
-      setFormData({ name: "", email: "", password: "" });
+      setFormData({ name: "", email: "", company: "", password: "" });
       onClose();
     } catch (error) {
       toast.error(error.message || (adminToEdit ? "Failed to update admin" : "Failed to create admin"));
@@ -97,7 +102,7 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
         <form onSubmit={handleSubmit}>
 
           <div className="mb-6">
-            <label className="block mb-2 text-gray-300">Admin Name</label>
+            <label className="block mb-2 text-gray-300">Developer Name</label>
             <input
               type="text"
               placeholder="John Snow"
@@ -108,7 +113,7 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
           </div>
 
           <div className="mb-6">
-            <label className="block mb-2 text-gray-300">Admin Email</label>
+            <label className="block mb-2 text-gray-300">Developer Email</label>
             <input
               type="email"
               placeholder="abc@gmail.com"
@@ -117,6 +122,17 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
               className={`w-full bg-[#191919] border ${emailError ? 'border-red-500' : 'border-[#2f2f2f]'} text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 ${emailError ? 'focus:ring-red-500' : 'focus:ring-blue-600'}`}
             />
             {emailError && <p className="text-red-500 text-sm mt-1">{emailError}</p>}
+          </div>
+
+          <div className="mb-6">
+            <label className="block mb-2 text-gray-300">Developer Company</label>
+            <input
+              type="name"
+              placeholder="Company Name"
+              value={formData.company}
+             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+              className={`w-full bg-[#191919] border ${emailError ? 'border-red-500' : 'border-[#2f2f2f]'} text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 ${emailError ? 'focus:ring-red-500' : 'focus:ring-blue-600'}`}
+            />
           </div>
 
           <div className="mb-6">

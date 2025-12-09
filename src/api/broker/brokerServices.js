@@ -1,7 +1,6 @@
 import { BASE_URL } from "../../constants/Environment";
 
-export const getAllBrokers = async () => {
-  const token = localStorage.getItem("token");
+export const getAllBrokers = async (token) => {
   try {
     const response = await fetch(`${BASE_URL}/broker/get-all`, {
       method: "GET",
@@ -23,8 +22,8 @@ export const getAllBrokers = async () => {
   }
 };
 
-export const createBrokerCall = async ({ brokerName, brokerEmail, contactNo }) => {
-  const token = localStorage.getItem("token");
+export const createBrokerCall = async ({ brokerName, brokerEmail, contactNo } , token) => {
+  
   try {
     const response = await fetch(`${BASE_URL}/broker/create`, {
       method: "post",
@@ -48,8 +47,8 @@ export const createBrokerCall = async ({ brokerName, brokerEmail, contactNo }) =
 
 }
 
-export const updateBrokerCall = async (brokerId, { brokerName, brokerEmail, contactNo }) => {
-  const token = localStorage.getItem("token");
+export const updateBrokerCall = async (brokerId, { brokerName, brokerEmail, contactNo } , token) => {
+  
   try {
     const response = await fetch(`${BASE_URL}/broker/update/${brokerId}`, {
       method: "PUT",
@@ -72,8 +71,8 @@ export const updateBrokerCall = async (brokerId, { brokerName, brokerEmail, cont
   }
 }
 
-export const deleteBrokerCall = async (brokerId) => {
-  const token = localStorage.getItem("token");
+export const deleteBrokerCall = async (brokerId , token) => {
+  
   try {
     const response = await fetch(`${BASE_URL}/broker/delete/${brokerId}`, {
       method: "DELETE",

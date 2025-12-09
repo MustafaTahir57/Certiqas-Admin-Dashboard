@@ -41,6 +41,7 @@ function App() {
         <Routes>
           <Route path="/" element={<CertiqasLogin />} />
           <Route path="/AddProperty" element={<ProtectedRoute>  <AddProperty /> </ProtectedRoute>} />
+          <Route path="/PendingVerification" element={<ProtectedRoute> <MintedPropertiy /> </ProtectedRoute>} />
           <Route path="/MintedPropertiy" element={<ProtectedRoute> <MintedPropertiy /> </ProtectedRoute>} />
           <Route path="/BrokerManagement" element={<ProtectedRoute>  <BrokerManagement /> </ProtectedRoute>} />
           <Route path="/AdminManagement" element={<ProtectedRoute>  <AdminManagement /> </ProtectedRoute>} />

@@ -1,11 +1,14 @@
 import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/certiqas white 2.svg";
+import { authAtom } from "../state/authState";
+import { useRecoilValue } from "recoil";
 
 export default function Sidebar({ open, setOpen }) {
-  const location = useLocation(); // current route
-
-  // Helper function to check if link is active
+  const location = useLocation(); 
   const isActive = (path) => location.pathname === path;
+  const auth = useRecoilValue(authAtom);
+
+  
 
   return (
     <div
@@ -25,40 +28,46 @@ export default function Sidebar({ open, setOpen }) {
 
       <Link to="/AddProperty">
         <button
-          className={`w-full py-2 rounded-md transition text-start ps-2 ${
-            isActive("/AddProperty") ? "bg-[#002D59]" : "bg-transparent"
-          }`}
+          className={`w-full py-2 rounded-md transition text-start ps-2 ${isActive("/AddProperty") ? "bg-[#002D59]" : "bg-transparent"
+            }`}
         >
           Add Property
         </button>
       </Link>
 
+      {auth?.role === "SuperAdmin" && 
+      <Link to="/PendingVerification">
+        <button
+          className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${isActive("/PendingVerification") ? "bg-[#002D59]" : "bg-transparent"
+            }`}
+        >
+          Pending Verification
+        </button>
+      </Link>}
+
       <Link to="/MintedPropertiy">
         <button
-          className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${
-            isActive("/MintedPropertiy") ? "bg-[#002D59]" : "bg-transparent"
-          }`}
+          className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${isActive("/MintedPropertiy") ? "bg-[#002D59]" : "bg-transparent"
+            }`}
         >
-          Minted Propertiy
+          Verified Property
         </button>
       </Link>
 
       <Link to="/BrokerManagement">
         <button
-          className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${
-            isActive("/BrokerManagement") ? "bg-[#002D59]" : "bg-transparent"
-          }`}
+          className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${isActive("/BrokerManagement") ? "bg-[#002D59]" : "bg-transparent"
+            }`}
         >
           Broker Management
         </button>
       </Link>
       <Link to="/AdminManagement">
         <button
-          className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${
-            isActive("/AdminManagement") ? "bg-[#002D59]" : "bg-transparent"
-          }`}
+          className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${isActive("/AdminManagement") ? "bg-[#002D59]" : "bg-transparent"
+            }`}
         >
-          Admin Management
+          Developer Management
         </button>
       </Link>
     </div>
