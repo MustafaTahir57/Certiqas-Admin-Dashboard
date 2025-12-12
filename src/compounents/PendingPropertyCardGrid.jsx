@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { FiCopy } from "react-icons/fi";
 import { MdPending } from "react-icons/md";
-import { getAllProperties } from "../api/property/propertyServices";
+import { getAllProperties, mintProperty } from "../api/property/propertyServices";
 import toast from "react-hot-toast";
 import Loader from "./Loader";
 import { useRecoilValue } from "recoil";
@@ -10,6 +9,7 @@ import { authAtom } from "../state/authState";
 export default function PendingPropertyCardGrid() {
   const [properties, setProperties] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [mintingId, setMintingId] = useState(null);
   const auth = useRecoilValue(authAtom);
 
   useEffect(() => {
@@ -26,6 +26,19 @@ export default function PendingPropertyCardGrid() {
       setProperties([]);
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleVerify = async (propertyId) => {
+    try {
+      setMintingId(propertyId);
+      await mintProperty(auth?.token, propertyId);
+      toast.success("Property verified successfully!");
+      fetchProperties();
+    } catch (error) {
+      toast.error(error.message || "Failed to verify property");
+    } finally {
+      setMintingId(null);
     }
   };
 
@@ -78,14 +91,15 @@ export default function PendingPropertyCardGrid() {
               <p><span style={{ color: "#999999" }}>Broker:</span> {property.brokerCompany}</p>
             </div>
 
-            {/* Mint Now Button */}
+            {/* Verify Now Button */}
             <button
               className={`bg-[#03366F] px-8 py-3 rounded-md text-white mt-8
                      hover:bg-blue-900 transition flex items-center gap-2
-                     ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
-              onClick={() => toast.success("Mint functionality coming soon!")}
+                     ${mintingId === property._id ? "opacity-50 cursor-not-allowed" : ""}`}
+              onClick={() => handleVerify(property._id)}
+              disabled={mintingId === property._id}
             >
-              Verify Now
+              {mintingId === property._id ? "Verifying..." : "Verify Now"}
             </button>
           </div>
         </div>

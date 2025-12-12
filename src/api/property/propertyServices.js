@@ -48,3 +48,27 @@ export const getAllProperties = async (token , status) => {
     throw error;
   }
 };
+
+export const mintProperty = async (token, propertyId) => {
+  try {
+    if (!token) {
+      throw new Error("Authentication token not found");
+    }
+
+    const response = await fetch(`${BASE_URL}/properties/mint-property/${propertyId}`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (!response?.ok) {
+      const errorData = await response?.json();
+      throw new Error(errorData.message || "Failed to mint property");
+    }
+
+    return await response?.json();
+  } catch (error) {
+    throw error;
+  }
+};
