@@ -80,10 +80,12 @@ export default function PendingPropertyCardGrid() {
 
             {/* Mint Now Button */}
             <button
-              className="mt-4 w-full bg-[#05C168] hover:bg-[#04a858] text-white font-medium py-3 px-4 rounded-lg transition-colors duration-200"
+              className={`bg-[#03366F] px-8 py-3 rounded-md text-white mt-8
+                     hover:bg-blue-900 transition flex items-center gap-2
+                     ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
               onClick={() => toast.success("Mint functionality coming soon!")}
             >
-              Mint Now
+              Verify Now
             </button>
           </div>
         </div>
