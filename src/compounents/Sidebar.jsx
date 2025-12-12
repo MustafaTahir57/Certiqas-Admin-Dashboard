@@ -4,7 +4,7 @@ import { authAtom } from "../state/authState";
 import { useRecoilValue } from "recoil";
 
 export default function Sidebar({ open, setOpen }) {
-  const location = useLocation(); 
+  const location = useLocation();
   const isActive = (path) => location.pathname === path;
   const auth = useRecoilValue(authAtom);
 
@@ -33,15 +33,15 @@ export default function Sidebar({ open, setOpen }) {
         </button>
       </Link>
 
-      {auth?.role === "SuperAdmin" && 
-      <Link to="/PendingVerification">
-        <button
-          className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${isActive("/PendingVerification") ? "bg-[#002D59]" : "bg-transparent"
-            }`}
-        >
-          Pending Verification
-        </button>
-      </Link>}
+      {auth?.role === "SuperAdmin" &&
+        <Link to="/PendingVerification">
+          <button
+            className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${isActive("/PendingVerification") ? "bg-[#002D59]" : "bg-transparent"
+              }`}
+          >
+            Pending Verification
+          </button>
+        </Link>}
 
       <Link to="/MintedPropertiy">
         <button
@@ -60,14 +60,21 @@ export default function Sidebar({ open, setOpen }) {
           Broker Management
         </button>
       </Link>
-      <Link to="/AdminManagement">
-        <button
-          className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${isActive("/AdminManagement") ? "bg-[#002D59]" : "bg-transparent"
-            }`}
-        >
-          {auth?.role === "SuperAdmin" ? "Developer Management" : auth?.role=== "Developer" ? "Assistant Management" : ""}
-        </button>
-      </Link>
+      {auth?.role !== "Assistant" && (
+        <Link to="/AdminManagement">
+          <button
+            className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${isActive("/AdminManagement") ? "bg-[#002D59]" : "bg-transparent"
+              }`}
+          >
+            {auth?.role === "SuperAdmin"
+              ? "Developer Management"
+              : auth?.role === "Developer"
+                ? "Assistant Management"
+                : ""}
+          </button>
+        </Link>
+      )}
+
     </div>
   );
 }
