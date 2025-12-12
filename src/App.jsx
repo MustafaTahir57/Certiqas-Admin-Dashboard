@@ -3,6 +3,7 @@ import CertiqasLogin from "./compounents/Login";
 import AddProperty from "./Pages/AddProperty";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import MintedPropertiy from "./Pages/MintedPropertiy";
+import PendingProperties from "./Pages/PendingProperties";
 import BrokerManagement from "./Pages/BrokerManagement";
 import ProtectedRoute from "./compounents/ProtectedRoute";
 import NotFound from "./Pages/NotFound";
@@ -41,7 +42,7 @@ function App() {
         <Routes>
           <Route path="/" element={<CertiqasLogin />} />
           <Route path="/AddProperty" element={<ProtectedRoute>  <AddProperty /> </ProtectedRoute>} />
-          <Route path="/PendingVerification" element={<ProtectedRoute> <MintedPropertiy /> </ProtectedRoute>} />
+          <Route path="/PendingVerification" element={<ProtectedRoute> <PendingProperties /> </ProtectedRoute>} />
           <Route path="/MintedPropertiy" element={<ProtectedRoute> <MintedPropertiy /> </ProtectedRoute>} />
           <Route path="/BrokerManagement" element={<ProtectedRoute>  <BrokerManagement /> </ProtectedRoute>} />
           <Route path="/AdminManagement" element={<ProtectedRoute>  <AdminManagement /> </ProtectedRoute>} />
