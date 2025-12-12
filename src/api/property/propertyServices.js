@@ -25,13 +25,13 @@ export const createProperty = async (formData , token) => {
   }
 };
 
-export const getAllProperties = async (token) => {
+export const getAllProperties = async (token , status) => {
   try {
     if (!token) {
       throw new Error("Authentication token not found");
     }
 
-    const response = await fetch(`${BASE_URL}/properties/all-property`, {
+    const response = await fetch(`${BASE_URL}/properties/all-property?status=${status}`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,

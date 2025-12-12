@@ -73,7 +73,7 @@ export default function AdminManagement() {
           onClick={handleAddAdmin}
           className="px-3 sm:px-6 py-1.5 sm:py-3 bg-[#002D59] rounded-md hover:bg-[#00407d] transition text-xs sm:text-base whitespace-nowrap w-full sm:w-auto"
         >
-          Add Developer
+          {auth?.role === "SuperAdmin" ? "Add Developer" : auth?.role=== "Developer" ? "Add Assistant" : "Add Developer"}
         </button>
       </div>
 
@@ -97,8 +97,8 @@ export default function AdminManagement() {
         isOpen={isDeleteModalOpen}
         onClose={handleCancelDelete}
         onConfirm={confirmDelete}
-        title="Delete Developer"
-        message="Are you sure you want to delete this admin? This action cannot be undone."
+        title={auth?.role === "SuperAdmin" ? "Delete Developer" : "Delete Assiatnt"}
+        message="Are you sure you want to delete? This action cannot be undone."
         loading={isDeleting}
       />
     </DashboardLayout>

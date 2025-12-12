@@ -1,6 +1,6 @@
 import { BASE_URL } from "../../constants/Environment";
 
-export const createAdminCall = async ({ name, email, password } , token) => {
+export const createAdminCall = async ({ name, companyName, email, password }, token) => {
   try {
     const response = await fetch(`${BASE_URL}/admin/create`, {
       method: "POST",
@@ -8,7 +8,7 @@ export const createAdminCall = async ({ name, email, password } , token) => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ name, email, password }),
+      body: JSON.stringify({ name, companyName, email, password }),
     });
 
     if (!response?.ok) {
@@ -39,14 +39,19 @@ export const getAllAdmins = async (token) => {
     }
 
     const data = await response?.json();
-    return data?.users;
+    if (data?.users) {
+      return data?.users;
+    } else {
+      return data?.assistants
+    }
+
   } catch (err) {
     console.error("Error in getAllAdmins:", err);
     throw err;
   }
 };
 
-export const deleteAdmin = async (adminId , token) => {
+export const deleteAdmin = async (adminId, token) => {
   try {
     const res = await fetch(`${BASE_URL}/admin/delete/${adminId}`, {
       method: "DELETE",
@@ -67,7 +72,7 @@ export const deleteAdmin = async (adminId , token) => {
   }
 };
 
-export const updateAdmin = async (adminId, { name, email, password } , token) => {
+export const updateAdmin = async (adminId, { name, companyName, email, password }, token) => {
   try {
     const response = await fetch(`${BASE_URL}/admin/update/${adminId}`, {
       method: "PUT",
@@ -75,7 +80,7 @@ export const updateAdmin = async (adminId, { name, email, password } , token) =>
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ name, email, password }),
+      body: JSON.stringify({ name, companyName, email, password }),
     });
 
     if (!response?.ok) {

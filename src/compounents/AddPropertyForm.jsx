@@ -10,8 +10,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
   const [isBrokerModalOpen, setIsBrokerModalOpen] = useState(false);
   const [selectedBroker, setSelectedBroker] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-    const auth = useRecoilValue(authAtom)
-  
+  const auth = useRecoilValue(authAtom)
   const [formData, setFormData] = useState({
     reraPermit: "",
     propertyId: "",
@@ -38,11 +37,20 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
   const validateForm = () => {
     const newErrors = {};
 
+    // Auto-fill developerName for Developer or DeveloperAssistant
+    if (auth?.role !== "SuperAdmin") {
+      formData.developerName = auth?.user?.companyName || "";
+    }
+
+    // Now validate ONLY for SuperAdmin
+    if (auth?.role === "SuperAdmin" && !formData.developerName.trim()) {
+      newErrors.developerName = "Developer Name is required";
+    }
+
     if (!propertyImage) newErrors.image = "Property image is required";
     if (!propertyDocument) newErrors.file = "Property document is required";
     if (!formData.reraPermit.trim()) newErrors.reraPermit = "RERA Permit is required";
     if (!formData.propertyId.trim()) newErrors.propertyId = "Property ID is required";
-    if (!formData.developerName.trim()) newErrors.developerName = "Developer Name is required";
     if (!formData.projectName.trim()) newErrors.projectName = "Project Name is required";
     if (!formData.location.trim()) newErrors.location = "Location is required";
     if (!formData.unitType.trim()) newErrors.unitType = "Unit Type is required";
@@ -66,16 +74,16 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
       submitData.append("file", propertyDocument);
       submitData.append("reraPermit", formData.reraPermit);
       submitData.append("propertyId", formData.propertyId);
-      submitData.append("developerName", formData.developerName);
+      submitData.append("developerName", formData.developerName || auth?.user?.companyName);
       submitData.append("projectName", formData.projectName);
       submitData.append("location", formData.location);
       submitData.append("unitType", formData.unitType);
       submitData.append("brokerCompany", selectedBroker.brokerName);
       submitData.append("description", formData.description);
 
-      await createProperty(submitData , auth?.token);
+      await createProperty(submitData, auth?.token);
       toast.success("Property NFT created successfully!");
-      
+
       // Reset form
       setFormData({
         reraPermit: "",
@@ -111,7 +119,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
             <p className="text-[#AA2B2B] text-sm mt-2">{errors.file}</p>
           )}
         </div>
-        <button 
+        <button
           type="button"
           onClick={() => document.getElementById('documentInput').click()}
           className="padd border border-[#703BF7] rounded-md 
@@ -123,7 +131,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
 
       {/* RERA Permit - Property ID - Developer Name */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
+
         {/* RERA Permit */}
         <div>
           <label className="block mb-2 text-sm">RERA Permit *</label>
@@ -133,9 +141,8 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
             value={formData.reraPermit}
             onChange={handleInputChange}
             placeholder="e.g., RERA-DXB-2024-00315"
-            className={`w-full bg-[#191919] border ${
-              errors.reraPermit ? "border-[#AA2B2B]" : "border-[#262626]"
-            } px-4 py-3 rounded-md`}
+            className={`w-full bg-[#191919] border ${errors.reraPermit ? "border-[#AA2B2B]" : "border-[#262626]"
+              } px-4 py-3 rounded-md`}
           />
           {errors.reraPermit && (
             <p className="text-[#AA2B2B] text-sm mt-1">{errors.reraPermit}</p>
@@ -151,9 +158,8 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
             value={formData.propertyId}
             onChange={handleInputChange}
             placeholder="e.g., PROP-2024-000987"
-            className={`w-full bg-[#191919] border ${
-              errors.propertyId ? "border-[#AA2B2B]" : "border-[#262626]"
-            } px-4 py-3 rounded-md`}
+            className={`w-full bg-[#191919] border ${errors.propertyId ? "border-[#AA2B2B]" : "border-[#262626]"
+              } px-4 py-3 rounded-md`}
           />
           {errors.propertyId && (
             <p className="text-[#AA2B2B] text-sm mt-1">{errors.propertyId}</p>
@@ -166,13 +172,14 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
           <input
             type="text"
             name="developerName"
-            value={formData.developerName}
+            value={auth?.role === "SuperAdmin" ? formData.developerName : auth?.user?.companyName}
+            disabled={!(auth?.role === "SuperAdmin")}
             onChange={handleInputChange}
             placeholder="Enter Developer Name"
-            className={`w-full bg-[#191919] border ${
-              errors.developerName ? "border-[#AA2B2B]" : "border-[#262626]"
-            } px-4 py-3 rounded-md`}
+            className={`w-full bg-[#191919] border ${errors.developerName ? "border-[#AA2B2B]" : "border-[#262626]"
+              } px-4 py-3 rounded-md`}
           />
+
           {errors.developerName && (
             <p className="text-[#AA2B2B] text-sm mt-1">{errors.developerName}</p>
           )}
@@ -189,9 +196,8 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
           value={formData.projectName}
           onChange={handleInputChange}
           placeholder="e.g., Dubai Creek Harbour 2320"
-          className={`w-full bg-[#191919] border ${
-            errors.projectName ? "border-[#AA2B2B]" : "border-[#262626]"
-          } px-4 py-3 rounded-md`}
+          className={`w-full bg-[#191919] border ${errors.projectName ? "border-[#AA2B2B]" : "border-[#262626]"
+            } px-4 py-3 rounded-md`}
         />
         {errors.projectName && (
           <p className="text-[#AA2B2B] text-sm mt-1">{errors.projectName}</p>
@@ -207,9 +213,8 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
           value={formData.description}
           onChange={handleInputChange}
           placeholder="Enter your property description here.."
-          className={`w-full bg-[#191919] border ${
-            errors.description ? "border-[#AA2B2B]" : "border-[#262626]"
-          } px-4 py-3 rounded-md`}
+          className={`w-full bg-[#191919] border ${errors.description ? "border-[#AA2B2B]" : "border-[#262626]"
+            } px-4 py-3 rounded-md`}
         ></textarea>
         {errors.description && (
           <p className="text-[#AA2B2B] text-sm mt-1">{errors.description}</p>
@@ -225,9 +230,8 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
           value={formData.location}
           onChange={handleInputChange}
           placeholder="e.g., Dubai Creek, UK"
-          className={`w-full bg-[#191919] border ${
-            errors.location ? "border-[#AA2B2B]" : "border-[#262626]"
-          } px-4 py-3 rounded-md`}
+          className={`w-full bg-[#191919] border ${errors.location ? "border-[#AA2B2B]" : "border-[#262626]"
+            } px-4 py-3 rounded-md`}
         />
         {errors.location && (
           <p className="text-[#AA2B2B] text-sm mt-1">{errors.location}</p>
@@ -243,9 +247,8 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
           value={formData.unitType}
           onChange={handleInputChange}
           placeholder="e.g., 2 BHK Apartment No 51"
-          className={`w-full bg-[#191919] border ${
-            errors.unitType ? "border-[#AA2B2B]" : "border-[#262626]"
-          } px-4 py-3 rounded-md`}
+          className={`w-full bg-[#191919] border ${errors.unitType ? "border-[#AA2B2B]" : "border-[#262626]"
+            } px-4 py-3 rounded-md`}
         />
         {errors.unitType && (
           <p className="text-[#AA2B2B] text-sm mt-1">{errors.unitType}</p>
@@ -261,9 +264,8 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
           value={selectedBroker ? selectedBroker.brokerName : ""}
           onClick={() => setIsBrokerModalOpen(true)}
           readOnly
-          className={`w-full bg-[#191919] border ${
-            errors.brokerCompany ? "border-[#AA2B2B]" : "border-[#262626]"
-          } px-4 py-3 rounded-md cursor-pointer`}
+          className={`w-full bg-[#191919] border ${errors.brokerCompany ? "border-[#AA2B2B]" : "border-[#262626]"
+            } px-4 py-3 rounded-md cursor-pointer`}
         />
         {errors.brokerCompany && (
           <p className="text-[#AA2B2B] text-sm mt-1">{errors.brokerCompany}</p>
@@ -292,7 +294,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
               Minting...
             </>
           ) : (
-            "Mint NFT"
+            auth?.role === "SuperAdmin" ? `Mint NFT` : "Submit NFT"
           )}
         </button>
       </div>

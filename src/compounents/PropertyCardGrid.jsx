@@ -19,7 +19,7 @@ export default function PropertyCardGrid() {
   const fetchProperties = async () => {
     try {
       setIsLoading(true);
-      const response = await getAllProperties(auth?.token);
+      const response = await getAllProperties(auth?.token , true);
       setProperties(response.properties || []);
     } catch (error) {
       toast.error(error.message || "Failed to load properties");

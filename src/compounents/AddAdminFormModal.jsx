@@ -8,11 +8,11 @@ import { authAtom } from "../state/authState";
 export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpdated }) {
   if (!isOpen) return null;
   const auth = useRecoilValue(authAtom)
-  
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    company:"",
+    companyName: "",
     password: ""
   });
   const [isLoading, setIsLoading] = useState(false);
@@ -20,15 +20,16 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
 
   useEffect(() => {
     if (adminToEdit) {
+      console.log("adminToEdit", adminToEdit)
       setFormData({
         name: adminToEdit.name || "",
         email: adminToEdit.email || "",
-        company: adminToEdit.company || "",
+        companyName: adminToEdit.companyName || "",
         password: ""
       });
       setEmailError("");
     } else {
-      setFormData({ name: "", email: "", company: "", password: "" });
+      setFormData({ name: "", email: "", companyName: "", password: "" });
       setEmailError("");
     }
   }, [adminToEdit]);
@@ -41,7 +42,7 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
   const handleEmailChange = (e) => {
     const email = e.target.value;
     setFormData({ ...formData, email });
-    
+
     if (email && !validateEmail(email)) {
       setEmailError("Please enter a valid email address");
     } else {
@@ -51,8 +52,8 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    if (!formData.name.trim() || !formData.email.trim() || !formData.company.trim()) {
+
+    if (!formData.name.trim() || !formData.email.trim() || (auth?.role === "SuperAdmin" && !formData.companyName.trim())) {
       toast.error("Name , email and company are required");
       return;
     }
@@ -69,16 +70,21 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
 
     setIsLoading(true);
     try {
+
+      if (auth?.role === "Developer") {
+        formData.companyName = auth?.user?.companyName;
+      }
       if (adminToEdit) {
-        await updateAdmin(adminToEdit._id, formData , auth?.token);
+        await updateAdmin(adminToEdit._id, formData, auth?.token);
         toast.success("Developer updated successfully");
         if (onAdminUpdated) onAdminUpdated();
       } else {
-        await createAdminCall(formData , auth?.token);
+        console.log("formData", formData)
+        await createAdminCall(formData, auth?.token);
         toast.success("Developer created successfully");
         onAdminUpdated();
       }
-      setFormData({ name: "", email: "", company: "", password: "" });
+      setFormData({ name: "", email: "", companyName: "", password: "" });
       onClose();
     } catch (error) {
       toast.error(error.message || (adminToEdit ? "Failed to update admin" : "Failed to create admin"));
@@ -86,6 +92,8 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
       setIsLoading(false);
     }
   };
+
+  console.log("formaData", formData)
   return (
     <div
       className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50"
@@ -129,8 +137,13 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
             <input
               type="name"
               placeholder="Company Name"
-              value={formData.company}
-             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+              disabled={auth?.role === "Developer"}
+              value={
+                auth?.role === "Developer"
+                  ? auth?.user?.companyName
+                  : formData.companyName
+              }
+              onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
               className={`w-full bg-[#191919] border ${emailError ? 'border-red-500' : 'border-[#2f2f2f]'} text-gray-300 px-4 py-3 rounded-lg outline-none focus:ring-2 ${emailError ? 'focus:ring-red-500' : 'focus:ring-blue-600'}`}
             />
           </div>
@@ -148,7 +161,7 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
             />
           </div>
 
-          <button 
+          <button
             type="submit"
             disabled={isLoading}
             className="px-8 py-3 bg-[#002D59] text-white rounded-lg hover:bg-[#014a8f] transition mt-4 disabled:opacity-50 disabled:cursor-not-allowed"

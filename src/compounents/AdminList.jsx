@@ -36,7 +36,7 @@ export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
   return (
     <div className="flex justify-center items-center w-full  sm:px-0">
       <div className="w-full bg-[#191919]  sm:p-8 rounded-xl shadow-xl">
-        <h1 className="text-sm sm:text-xl mb-3 sm:mb-6 font-medium text-white p-2">Developer List</h1>
+        <h1 className="text-sm sm:text-xl mb-3 sm:mb-6 font-medium text-white p-2">{auth?.role === "SuperAdmin" ? "Developer List" : auth?.role=== "Developer" ? "Assistant list" : "Developer list"}</h1>
 
         <div className="overflow-x-auto">
           <table
@@ -62,7 +62,7 @@ export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
                 >
                   <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.name}</td>
                   <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.email}</td>
-                  <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.companyName || "nova"}</td>
+                  <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{ auth?.role === "SuperAdmin" ? b?.companyName : auth?.role==="Developer" ? auth?.user?.companyName : "--" || "--"}</td>
                   <td className="py-2 px-2 sm:py-4 sm:px-6 whitespace-nowrap">{b?.role}</td>
 
                   <td className="py-2 px-2 sm:py-4 sm:px-6">

@@ -8,8 +8,6 @@ export default function Sidebar({ open, setOpen }) {
   const isActive = (path) => location.pathname === path;
   const auth = useRecoilValue(authAtom);
 
-  
-
   return (
     <div
       className={`
@@ -67,7 +65,7 @@ export default function Sidebar({ open, setOpen }) {
           className={`w-full mt-4 py-2 rounded-md transition text-start ps-2 ${isActive("/AdminManagement") ? "bg-[#002D59]" : "bg-transparent"
             }`}
         >
-          Developer Management
+          {auth?.role === "SuperAdmin" ? "Developer Management" : auth?.role=== "Developer" ? "Assistant Management" : ""}
         </button>
       </Link>
     </div>
