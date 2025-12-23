@@ -118,34 +118,36 @@ export default function PendingPropertyCardGrid() {
               </p>
             </div>
 
-            {/* Verify Now Button */}
-            <button
-              className={`bg-[#03366F] px-8 py-3 rounded-md text-white mt-8
-                     hover:bg-blue-900 transition flex items-center gap-2
-                     ${
-                       mintingId === property._id
-                         ? "opacity-50 cursor-not-allowed"
-                         : ""
-                     }`}
-              onClick={() => handleVerify(property._id, "approved")}
-              disabled={mintingId === property._id}
-            >
-              {mintingId === property._id ? "Verifying..." : "Verify Now"}
-            </button>
+            {/* Action Buttons */}
+            <div className="flex gap-4 mt-8">
+              <button
+                className={`flex-1 bg-[#03366F] px-6 py-3 rounded-md text-white
+                       hover:bg-blue-900 transition flex items-center justify-center gap-2
+                       ${
+                         mintingId === property._id
+                           ? "opacity-50 cursor-not-allowed"
+                           : ""
+                       }`}
+                onClick={() => handleVerify(property._id, "approved")}
+                disabled={mintingId === property._id}
+              >
+                {mintingId === property._id ? "Verifying..." : "✓ Verify Now"}
+              </button>
 
-            <button
-              className={`bg-[#AA2B2B]px-8 py-3 rounded-md text-white mt-8
-                     hover:bg-blue-900 transition flex items-center gap-2
-                     ${
-                       mintingId === property._id
-                         ? "opacity-50 cursor-not-allowed"
-                         : ""
-                     }`}
-              onClick={() => handleVerify(property._id, "rejected")}
-              disabled={mintingId === property._id}
-            >
-              {mintingId === property._id ? "rejecting..." : "Reject Now"}
-            </button>
+              <button
+                className={`flex-1 bg-[#AA2B2B] px-6 py-3 rounded-md text-white
+                       hover:bg-red-900 transition flex items-center justify-center gap-2
+                       ${
+                         mintingId === property._id
+                           ? "opacity-50 cursor-not-allowed"
+                           : ""
+                       }`}
+                onClick={() => handleVerify(property._id, "rejected")}
+                disabled={mintingId === property._id}
+              >
+                {mintingId === property._id ? "Rejecting..." : "✕ Reject Now"}
+              </button>
+            </div>
           </div>
         </div>
       ))}
