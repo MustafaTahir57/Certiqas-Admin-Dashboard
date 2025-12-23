@@ -65,7 +65,7 @@ export default function PropertyCardGrid() {
                 <h2 className="font-semibold text-lg">{property.projectName}</h2>
 
                 <span className="text-xs flex items-center gap-1 bg-[#05C16833] text-green-400 px-3 py-1 rounded-sm border border-[#05C16833]">
-                  <img src={CertiqasLogo} alt="Certiqas" className="h-4 w-auto" />
+                  {/* <img src={CertiqasLogo} alt="Certiqas" className="h-4 w-auto" /> */}
                   <RiVerifiedBadgeFill/> Verified
                 </span>
               </div>
