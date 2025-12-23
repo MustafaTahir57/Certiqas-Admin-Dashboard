@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FiCopy } from "react-icons/fi";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
+import CertiqasLogo from "../assets/certiqas white 2.svg";
 import { getAllProperties } from "../api/property/propertyServices";
 import toast from "react-hot-toast";
 import Loader from "./Loader";
@@ -64,6 +65,7 @@ export default function PropertyCardGrid() {
                 <h2 className="font-semibold text-lg">{property.projectName}</h2>
 
                 <span className="text-xs flex items-center gap-1 bg-[#05C16833] text-green-400 px-3 py-1 rounded-sm border border-[#05C16833]">
+                  <img src={CertiqasLogo} alt="Certiqas" className="h-4 w-auto" />
                   <RiVerifiedBadgeFill/> Verified
                 </span>
               </div>
