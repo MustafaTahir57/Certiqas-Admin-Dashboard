@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { MdPending } from "react-icons/md";
-import { getAllProperties, mintProperty } from "../api/property/propertyServices";
+import {
+  getAllProperties,
+  mintProperty,
+} from "../api/property/propertyServices";
 import toast from "react-hot-toast";
 import Loader from "./Loader";
 import { useRecoilValue } from "recoil";
@@ -29,10 +32,11 @@ export default function PendingPropertyCardGrid() {
     }
   };
 
-  const handleVerify = async (propertyId) => {
+  const handleVerify = async (propertyId, status) => {
+    console.log("propertyId", propertyId);
     try {
       setMintingId(propertyId);
-      await mintProperty(auth?.token, propertyId);
+      await mintProperty(auth?.token, propertyId, status);
       toast.success("Property verified successfully!");
       fetchProperties();
     } catch (error) {
@@ -50,7 +54,9 @@ export default function PendingPropertyCardGrid() {
     return (
       <div className="flex justify-center items-center w-full">
         <div className="w-full max-w-6xl bg-[#191919] p-6 rounded-xl shadow-xl">
-          <h1 className="text-xl mb-6 font-medium text-white">Pending Properties</h1>
+          <h1 className="text-xl mb-6 font-medium text-white">
+            Pending Properties
+          </h1>
           <div className="flex flex-col items-center justify-center py-16">
             <p className="text-gray-400 text-sm">No pending properties found</p>
           </div>
@@ -82,24 +88,63 @@ export default function PendingPropertyCardGrid() {
             </div>
 
             {/* Details */}
-            <div className="mt-4 text-gray-300 space-y-1" style={{ fontSize: "16px" }}>
-              <p><span style={{ color: "#999999" }}>Property ID:</span> {property.propertyId}</p>
-              <p><span style={{ color: "#999999" }}>RERA Permit:</span> {property.reraPermit}</p>
-              <p><span style={{ color: "#999999" }}>Developer:</span> {property.developerName}</p>
-              <p><span style={{ color: "#999999" }}>Unit Type:</span> {property.unitType}</p>
-              <p><span style={{ color: "#999999" }}>Location:</span> {property.location}</p>
-              <p><span style={{ color: "#999999" }}>Broker:</span> {property.brokerCompany}</p>
+            <div
+              className="mt-4 text-gray-300 space-y-1"
+              style={{ fontSize: "16px" }}
+            >
+              <p>
+                <span style={{ color: "#999999" }}>Property ID:</span>{" "}
+                {property.propertyId}
+              </p>
+              <p>
+                <span style={{ color: "#999999" }}>RERA Permit:</span>{" "}
+                {property.reraPermit}
+              </p>
+              <p>
+                <span style={{ color: "#999999" }}>Developer:</span>{" "}
+                {property.developerName}
+              </p>
+              <p>
+                <span style={{ color: "#999999" }}>Unit Type:</span>{" "}
+                {property.unitType}
+              </p>
+              <p>
+                <span style={{ color: "#999999" }}>Location:</span>{" "}
+                {property.location}
+              </p>
+              <p>
+                <span style={{ color: "#999999" }}>Broker:</span>{" "}
+                {property.brokerCompany}
+              </p>
             </div>
 
             {/* Verify Now Button */}
             <button
               className={`bg-[#03366F] px-8 py-3 rounded-md text-white mt-8
                      hover:bg-blue-900 transition flex items-center gap-2
-                     ${mintingId === property._id ? "opacity-50 cursor-not-allowed" : ""}`}
-              onClick={() => handleVerify(property._id)}
+                     ${
+                       mintingId === property._id
+                         ? "opacity-50 cursor-not-allowed"
+                         : ""
+                     }`}
+              onClick={() => handleVerify(property._id, "approved")}
               disabled={mintingId === property._id}
             >
               {mintingId === property._id ? "Verifying..." : "Verify Now"}
+            </button>
+
+            <button
+              className={`bg-[#AA2B2B]px-8 py-3 rounded-md text-white mt-8
+                     hover:bg-blue-900 transition flex items-center gap-2
+                     ${
+                       mintingId === property._id
+                         ? "opacity-50 cursor-not-allowed"
+                         : ""
+                     }`}
+              onClick={() => handleVerify(property._id, "rejected")}
+              disabled={mintingId === property._id}
+            >
+              {mintingId === property._id ? "rejecting..." : "Reject Now"}
             </button>
           </div>
         </div>

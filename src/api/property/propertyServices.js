@@ -1,6 +1,6 @@
 import { BASE_URL } from "../../constants/Environment";
 
-export const createProperty = async (formData , token) => {
+export const createProperty = async (formData, token) => {
   try {
     if (!token) {
       throw new Error("Authentication token not found");
@@ -25,18 +25,21 @@ export const createProperty = async (formData , token) => {
   }
 };
 
-export const getAllProperties = async (token , status) => {
+export const getAllProperties = async (token, status) => {
   try {
     if (!token) {
       throw new Error("Authentication token not found");
     }
 
-    const response = await fetch(`${BASE_URL}/properties/all-property?status=${status}`, {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await fetch(
+      `${BASE_URL}/properties/all-property?status=${status}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
     if (!response?.ok) {
       const errorData = await response?.json();
@@ -49,18 +52,23 @@ export const getAllProperties = async (token , status) => {
   }
 };
 
-export const mintProperty = async (token, propertyId) => {
+export const mintProperty = async (token, propertyId, status) => {
   try {
     if (!token) {
       throw new Error("Authentication token not found");
     }
 
-    const response = await fetch(`${BASE_URL}/properties/mint-property/${propertyId}`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await fetch(
+      `${BASE_URL}/properties/mint-property/${propertyId}`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ status : status }),
+      }
+    );
 
     if (!response?.ok) {
       const errorData = await response?.json();
