@@ -19,7 +19,7 @@ export default function PendingPropertyCardGrid() {
   const fetchProperties = async () => {
     try {
       setIsLoading(true);
-      const response = await getAllProperties(auth?.token, false);
+      const response = await getAllProperties(auth?.token, "pending");
       setProperties(response.properties || []);
     } catch (error) {
       toast.error(error.message || "Failed to load properties");
