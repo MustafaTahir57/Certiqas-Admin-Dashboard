@@ -89,6 +89,7 @@ export default function AddProperty() {
             </button>
           </>
         )}
+        </div>
 
       {/* Form */}
       <AddPropertyForm
