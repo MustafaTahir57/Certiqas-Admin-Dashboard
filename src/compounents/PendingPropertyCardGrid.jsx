@@ -37,10 +37,10 @@ export default function PendingPropertyCardGrid() {
     try {
       setMintingId(propertyId);
       await mintProperty(auth?.token, propertyId, status);
-      toast.success("Property verified successfully!");
+      toast.success(status === "approved" ? "Property Verified" : "Property Rejected");
       fetchProperties();
     } catch (error) {
-      toast.error(error.message || "Failed to verify property");
+      toast.error(error.message || `Failed to ${status === "approved" ? "verify" : "reject"} property`);
     } finally {
       setMintingId(null);
     }
