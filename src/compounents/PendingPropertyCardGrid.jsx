@@ -33,7 +33,6 @@ export default function PendingPropertyCardGrid() {
   };
 
   const handleVerify = async (propertyId, status) => {
-    console.log("propertyId", propertyId);
     try {
       setMintingId(propertyId);
       await mintProperty(auth?.token, propertyId, status);
