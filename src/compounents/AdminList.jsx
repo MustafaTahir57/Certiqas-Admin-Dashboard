@@ -14,7 +14,6 @@ export default function AdminList({ onEdit, onDelete, refreshTrigger }) {
       setLoading(true);
       try {
         const data = await getAllAdmins(auth?.token);
-        console.log("data", data)
         setAdmin(data);
       } catch (err) {
         console.error(err);

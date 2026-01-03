@@ -19,10 +19,9 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
     location: "",
     unitType: "",
     description: "",
-    bedrooms:"",
-    bathrooms:"",
-    areaSqFt:""
-
+    bedrooms: "",
+    bathrooms: "",
+    areaSqFt: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -61,11 +60,15 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
       newErrors.projectName = "Project Name is required";
     if (!formData.location.trim()) newErrors.location = "Location is required";
     if (!formData.unitType.trim()) newErrors.unitType = "Unit Type is required";
-    if (selectedBrokers.length === 0) newErrors.brokerCompany = "At least one Broker Company is required";
-    if (!formData.description.trim()) newErrors.description = "Description is required";
+    if (selectedBrokers.length === 0)
+      newErrors.brokerCompany = "At least one Broker Company is required";
+    if (!formData.description.trim())
+      newErrors.description = "Description is required";
     if (!formData.bedrooms.trim()) newErrors.bedrooms = "Bedrooms is required";
-    if (!formData.bathrooms.trim()) newErrors.bathrooms = "Bathrooms is required";
-    if (!formData.areaSqFt.trim()) newErrors.areaSqFt = "Area Sq Ft is required";
+    if (!formData.bathrooms.trim())
+      newErrors.bathrooms = "Bathrooms is required";
+    if (!formData.areaSqFt.trim())
+      newErrors.areaSqFt = "Area Sq Ft is required";
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -91,9 +94,12 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
       submitData.append("projectName", formData.projectName);
       submitData.append("location", formData.location);
       submitData.append("unitType", formData.unitType);
-      // Append multiple brokers as array
-      const brokerNames = selectedBrokers.map(b => b.brokerName);
-      submitData.append("brokerCompany[]", JSON.stringify(brokerNames));
+      // Append multiple brokers correctly
+      const brokerNames = selectedBrokers.map((b) => b.brokerName);
+      brokerNames.forEach((name) => {
+        submitData.append("brokerCompany", name);
+      });
+
       submitData.append("description", formData.description);
       submitData.append("bedrooms", formData.bedrooms);
       submitData.append("bathrooms", formData.bathrooms);
@@ -129,8 +135,8 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
       >
         <div>
           <p className="text-[#999]">
-          Upload Legal
-          Documents (Optional) (PDF/DOCX – e.g., floor plans, government approvals)
+            Upload Legal Documents (Optional) (PDF/DOCX – e.g., floor plans,
+            government approvals)
           </p>
           {propertyDocument && (
             <p className="text-[#05C168] text-sm mt-2">
@@ -173,7 +179,9 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
 
         {/* Property ID */}
         <div>
-          <label className="block mb-2 text-sm">Property ID * (as per RERA Permit) *</label>
+          <label className="block mb-2 text-sm">
+            Property ID * (as per RERA Permit) *
+          </label>
           <input
             type="text"
             name="propertyId"
@@ -218,7 +226,9 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
 
       {/* Project Name */}
       <div className="mt-6">
-        <label className="block mb-2 text-sm">Project Name (as registered by the Developer) *</label>
+        <label className="block mb-2 text-sm">
+          Project Name (as registered by the Developer) *
+        </label>
         <input
           type="text"
           name="projectName"
@@ -360,7 +370,9 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      setSelectedBrokers(selectedBrokers.filter(b => b._id !== broker._id));
+                      setSelectedBrokers(
+                        selectedBrokers.filter((b) => b._id !== broker._id)
+                      );
                     }}
                     className="hover:text-red-300"
                   >

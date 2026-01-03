@@ -77,7 +77,7 @@ export default function PropertyCardGrid() {
                 <p><span style={{color:"#999999"}}>Developer:</span> {property.developerName}</p>
                 <p><span style={{color:"#999999"}}>Unit Type:</span> {property.unitType}</p>
                 <p><span style={{color:"#999999"}}>Location:</span> {property.location}</p>
-                <p><span style={{color:"#999999"}}>Broker:</span> {property.brokerCompany}</p>
+                <p><span style={{color:"#999999"}}>Broker:</span> {property.brokerCompany.join(" , ")}</p>
                 <p className="flex gap-2 items-center">
                   <span style={{color:"#999999"}}>Transaction:</span> 
                   <span className="truncate max-w-[200px]">{property.mintTransactionHash.slice(0, 10)}...{property.mintTransactionHash.slice(-8)}</span>
