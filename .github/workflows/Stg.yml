@@ -1,33 +1,35 @@
-name: Deploying Prod Branch
+name: Deploying stg Branch
 
 on:
   push:
     branches:
-      - Prod
-jobs:
-  deploy:
+      - stg
 
-    runs-on: [self-hosted, certiqas-backend-vm]
+jobs:
+  build:
+    runs-on: [self-hosted, Certiqas-admin-vm]
 
     env:
-      PM2_PROCESS_NAME: certiqas-backend-Prod
-      NODE_VERSION: 22
+      PM2_PROCESS_NAME: Certiqas-admin-stg-fe
+      PORT: 3000
+      node-version: 22
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
         with:
-          clean: False
-          path: Prod-Branch
+          clean: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version:  ${{ env.node-version }}
+          node-version: ${{ env.node-version }}
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps
-        working-directory: Prod-Branch
+
+      - name: Create build
+        run: npm run build
 
       - name: Start or Reload the Application
         run: |
@@ -36,6 +38,6 @@ jobs:
             pm2 reload "$PM2_PROCESS_NAME"
           else
             echo "Process $PM2_PROCESS_NAME does not exist. Starting..."
-            pm2 start "npm start" --name "$PM2_PROCESS_NAME"
+            pm2 start "serve -s build -l $PORT" --name "$PM2_PROCESS_NAME"
           fi
-        working-directory: Prod-Branch
+          pm2 save
