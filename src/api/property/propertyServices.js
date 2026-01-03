@@ -2,10 +2,10 @@ import { BASE_URL } from "../../constants/Environment";
 
 export const createProperty = async (formData, token) => {
   try {
+  
     if (!token) {
       throw new Error("Authentication token not found");
     }
-
     const response = await fetch(`${BASE_URL}/properties/create-property`, {
       method: "POST",
       headers: {
