@@ -20,7 +20,6 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
 
   useEffect(() => {
     if (adminToEdit) {
-      console.log("adminToEdit", adminToEdit)
       setFormData({
         name: adminToEdit.name || "",
         email: adminToEdit.email || "",
@@ -79,7 +78,6 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
         toast.success("Developer updated successfully");
         if (onAdminUpdated) onAdminUpdated();
       } else {
-        console.log("formData", formData)
         await createAdminCall(formData, auth?.token);
         toast.success("Developer created successfully");
         onAdminUpdated();
@@ -92,8 +90,7 @@ export default function AddAdminForm({ isOpen, onClose, adminToEdit, onAdminUpda
       setIsLoading(false);
     }
   };
-
-  console.log("formaData", formData)
+  
   return (
     <div
       className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50"
