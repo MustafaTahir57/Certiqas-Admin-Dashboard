@@ -85,7 +85,7 @@ export default function AddProperty() {
               onClick={() => document.getElementById("imageInput").click()}
               className="px-6 py-2 mt-5 border border-gray-500 rounded-md hover:bg-gray-700 transition"
             >
-              Upload Image
+              Upload Property Images
             </button>
           </>
         )}

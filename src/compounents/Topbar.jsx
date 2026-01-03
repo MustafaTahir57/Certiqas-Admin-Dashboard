@@ -24,7 +24,7 @@ export default function Topbar({ setOpen }) {
         <div className="">
           <h2 className=" font-semibold fss" >Welcome back, {name ?? "Mahi"}</h2>
           <p className="textsm text-gray-400">
-            Measure your advertising ROI and report website traffic.
+          Manage all property listings, approvals, developers, brokers, and blockchain certificates
           </p></div>
 
 

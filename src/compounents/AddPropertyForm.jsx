@@ -52,7 +52,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
     }
 
     if (!propertyImage) newErrors.image = "Property image is required";
-    if (!propertyDocument) newErrors.file = "Property document is required";
+    // if (!propertyDocument) newErrors.file = "Property document is required";
     if (!formData.reraPermit.trim())
       newErrors.reraPermit = "RERA Permit is required";
     if (!formData.propertyId.trim())
@@ -127,7 +127,8 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
       >
         <div>
           <p className="text-[#999]">
-            Upload Necessary Property Documents (.docs, .pdf)
+          Upload Legal
+          Documents (Optional) (PDF/DOCX – e.g., floor plans, government approvals)
           </p>
           {propertyDocument && (
             <p className="text-[#05C168] text-sm mt-2">
@@ -170,7 +171,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
 
         {/* Property ID */}
         <div>
-          <label className="block mb-2 text-sm">Property ID *</label>
+          <label className="block mb-2 text-sm">Property ID * (as per RERA Permit) *</label>
           <input
             type="text"
             name="propertyId"
@@ -215,7 +216,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
 
       {/* Project Name */}
       <div className="mt-6">
-        <label className="block mb-2 text-sm">Project Name *</label>
+        <label className="block mb-2 text-sm">Project Name (as registered by the Developer) *</label>
         <input
           type="text"
           name="projectName"
@@ -286,7 +287,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
       </div>
 
       <div className="mt-6">
-        <label className="block mb-2 text-sm">Area (Sq Ft) *</label>
+        <label className="block mb-2 text-sm">Unit Size (sq ft) *</label>
         <input
           type="number"
           name="areaSqFt"
@@ -320,7 +321,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
       </div>
 
       <div className="mt-6">
-        <label className="block mb-2 text-sm">Bathroomssss *</label>
+        <label className="block mb-2 text-sm">Bathrooms *</label>
         <input
           type="number"
           name="bathrooms"
