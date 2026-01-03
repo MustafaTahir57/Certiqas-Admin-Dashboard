@@ -8,7 +8,7 @@ import { authAtom } from "../state/authState";
 
 export default function AddPropertyForm({ propertyImage, propertyDocument }) {
   const [isBrokerModalOpen, setIsBrokerModalOpen] = useState(false);
-  const [selectedBroker, setSelectedBroker] = useState(null);
+  const [selectedBrokers, setSelectedBrokers] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const auth = useRecoilValue(authAtom);
   const [formData, setFormData] = useState({
@@ -27,8 +27,8 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
 
   const [errors, setErrors] = useState({});
 
-  const handleBrokerSelect = (broker) => {
-    setSelectedBroker(broker);
+  const handleBrokerSelect = (brokers) => {
+    setSelectedBrokers(brokers);
     setErrors((prev) => ({ ...prev, brokerCompany: "" }));
   };
 
@@ -61,7 +61,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
       newErrors.projectName = "Project Name is required";
     if (!formData.location.trim()) newErrors.location = "Location is required";
     if (!formData.unitType.trim()) newErrors.unitType = "Unit Type is required";
-    if (!selectedBroker) newErrors.brokerCompany = "Broker Company is required";
+    if (selectedBrokers.length === 0) newErrors.brokerCompany = "At least one Broker Company is required";
     if (!formData.description.trim()) newErrors.description = "Description is required";
     if (!formData.bedrooms.trim()) newErrors.bedrooms = "Bedrooms is required";
     if (!formData.bathrooms.trim()) newErrors.bathrooms = "Bathrooms is required";
@@ -91,7 +91,9 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
       submitData.append("projectName", formData.projectName);
       submitData.append("location", formData.location);
       submitData.append("unitType", formData.unitType);
-      submitData.append("brokerCompany", selectedBroker.brokerName);
+      // Append multiple brokers as array
+      const brokerNames = selectedBrokers.map(b => b.brokerName);
+      submitData.append("brokerCompany[]", JSON.stringify(brokerNames));
       submitData.append("description", formData.description);
       submitData.append("bedrooms", formData.bedrooms);
       submitData.append("bathrooms", formData.bathrooms);
@@ -110,7 +112,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
         unitType: "",
         description: "",
       });
-      setSelectedBroker(null);
+      setSelectedBrokers([]);
     } catch (error) {
       toast.error(error.message || "Failed to create property");
     } finally {
@@ -339,17 +341,38 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
 
       {/* Broker Company */}
       <div className="mt-6">
-        <label className="block mb-2 text-sm">Broker Company *</label>
-        <input
-          type="text"
-          placeholder="Select Broker Company"
-          value={selectedBroker ? selectedBroker.brokerName : ""}
+        <label className="block mb-2 text-sm">Broker Companies *</label>
+        <div
           onClick={() => setIsBrokerModalOpen(true)}
-          readOnly
           className={`w-full bg-[#191919] border ${
             errors.brokerCompany ? "border-[#AA2B2B]" : "border-[#262626]"
-          } px-4 py-3 rounded-md cursor-pointer`}
-        />
+          } px-4 py-3 rounded-md cursor-pointer min-h-[48px]`}
+        >
+          {selectedBrokers.length > 0 ? (
+            <div className="flex flex-wrap gap-2">
+              {selectedBrokers.map((broker) => (
+                <span
+                  key={broker._id}
+                  className="bg-[#703BF7] text-white px-3 py-1 rounded-full text-sm flex items-center gap-2"
+                >
+                  {broker.brokerName}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedBrokers(selectedBrokers.filter(b => b._id !== broker._id));
+                    }}
+                    className="hover:text-red-300"
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+            </div>
+          ) : (
+            <span className="text-gray-400">Select Broker Companies</span>
+          )}
+        </div>
         {errors.brokerCompany && (
           <p className="text-[#AA2B2B] text-sm mt-1">{errors.brokerCompany}</p>
         )}
@@ -360,6 +383,7 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
         isOpen={isBrokerModalOpen}
         onClose={() => setIsBrokerModalOpen(false)}
         onSelect={handleBrokerSelect}
+        selectedBrokers={selectedBrokers}
       />
 
       {/* Mint Button */}
