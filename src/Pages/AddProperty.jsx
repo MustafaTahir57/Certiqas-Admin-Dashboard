@@ -68,7 +68,7 @@ export default function AddProperty() {
               alt="Property preview"
               className="max-h-72 max-w-full object-contain rounded-lg mb-4"
             />
-            <p className="text-[#05C168] text-sm mb-2">✓ {propertyImage.name}</p>
+            <p className="text-[#05C168] text-sm mb-2">✓ {propertyImage?.name}</p>
             <button
               onClick={() => document.getElementById("imageInput").click()}
               className="px-6 py-2 border border-gray-500 rounded-md hover:bg-gray-700 transition"
