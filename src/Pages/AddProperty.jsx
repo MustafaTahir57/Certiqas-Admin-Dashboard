@@ -95,6 +95,8 @@ export default function AddProperty() {
       <AddPropertyForm
         propertyImage={propertyImage}
         propertyDocument={propertyDocument}
+        setPropertyImage={setPropertyImage} // pass the setter
+        setPropertyDocument={setPropertyDocument}
       />
     </DashboardLayout>
   );

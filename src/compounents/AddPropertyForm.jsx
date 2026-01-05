@@ -6,7 +6,7 @@ import Loader from "./Loader";
 import { useRecoilValue } from "recoil";
 import { authAtom } from "../state/authState";
 
-export default function AddPropertyForm({ propertyImage, propertyDocument }) {
+export default function AddPropertyForm({ propertyImage, propertyDocument, setPropertyDocument, setPropertyImage  }) {
   const [isBrokerModalOpen, setIsBrokerModalOpen] = useState(false);
   const [selectedBrokers, setSelectedBrokers] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -117,7 +117,12 @@ export default function AddPropertyForm({ propertyImage, propertyDocument }) {
         location: "",
         unitType: "",
         description: "",
+        bedrooms: "",
+        bathrooms: "",
+        areaSqFt: "",
       });
+      setPropertyDocument(null)
+      setPropertyImage(null)
       setSelectedBrokers([]);
     } catch (error) {
       toast.error(error.message || "Failed to create property");

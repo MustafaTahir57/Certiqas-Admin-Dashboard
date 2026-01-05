@@ -2,14 +2,20 @@ import { HiMenu } from "react-icons/hi";
 import { useNavigate } from "react-router-dom";
 import { authAtom } from "../state/authState";
 import { useRecoilValue } from "recoil";
+import { useSetRecoilState } from "recoil";
 
 
 export default function Topbar({ setOpen }) {
   const navigate = useNavigate()
   const auth = useRecoilValue(authAtom)
+  const setAuth = useSetRecoilState(authAtom);
   const name = auth?.user?.name
   const handleLogout = () => {
-    localStorage.removeItem("token");
+    setAuth({
+      token: null,
+      role: null,
+      user: null,
+    });
     navigate("/");
   };
   return (
