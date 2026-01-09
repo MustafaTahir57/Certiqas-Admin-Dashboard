@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FiCopy } from "react-icons/fi";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
-import CertiqasLogo from "../assets/certiqas white 2.svg";
-import verifiedTag from "../assets/verifiedTag.svg";
+import CertiqasBadge from "../assets/certiqas-verified-badge.svg";
 import { getAllProperties } from "../api/property/propertyServices";
 import toast from "react-hot-toast";
 import Loader from "./Loader";
@@ -67,13 +66,13 @@ export default function PropertyCardGrid() {
             <div className="flex justify-between">
               <h2 className="font-semibold text-lg">{property.projectName}</h2>
 
-              <span className="text-xs flex items-center bg-[#111111] text-green-400 px-3 py-1 rounded-sm border border-green-600/30">
+              <span className="flex items-center gap-2 bg-[#111111] text-green-400 px-3 py-1.5 rounded-md border border-green-600/30">
                 <img
-                  src={verifiedTag}
-                  alt="Certiqas"
-                  className="h-5 w-auto mr-1"
+                  src={CertiqasBadge}
+                  alt="Certiqas Verified"
+                  className="h-6 w-6"
                 />
-                <RiVerifiedBadgeFill className="mr-1" /> Verified
+                <span className="text-xs font-medium">Verified</span>
               </span>
             </div>
 
