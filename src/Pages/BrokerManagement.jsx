@@ -5,6 +5,8 @@ import AddBrokerForm from "../compounents/AddBrokerFormModal";
 import ConfirmationModal from "../compounents/ConfirmationModal";
 import { getAllBrokers, deleteBrokerCall } from "../api/broker/brokerServices";
 import toast from "react-hot-toast";
+import { useRecoilValue } from "recoil";
+import { authAtom } from "../state/authState";
 
 export default function BrokerManagement() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -15,10 +17,12 @@ export default function BrokerManagement() {
   const [brokerToDelete, setBrokerToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
+    const auth = useRecoilValue(authAtom)
+
   const fetchBrokers = async () => {
     setLoading(true);
     try {
-      const data = await getAllBrokers();
+      const data = await getAllBrokers(auth?.token);
       setBrokers(data);
     } catch (err) {
       console.error("Failed to fetch brokers", err);
@@ -46,7 +50,7 @@ export default function BrokerManagement() {
     
     setIsDeleting(true);
     try {
-      await deleteBrokerCall(brokerToDelete);
+      await deleteBrokerCall(brokerToDelete , auth?.token);
       toast.success("Broker deleted successfully");
       fetchBrokers();
       setIsDeleteModalOpen(false);
@@ -71,7 +75,7 @@ export default function BrokerManagement() {
   return (
     <DashboardLayout>
       {/* Top Button */}
-      <div className="bg-[#191919] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-3 rounded-md border border-[#262626] p-2 sm:p-4 mb-4 sm:mb-5 mx-2 sm:mx-0">
+      <div className="bg-[#191919] flex flex-col sm:flex-row justify-between items-start  sm:items-center gap-2 sm:gap-3 rounded-md border border-[#262626] p-2 sm:p-4 mb-4 sm:mb-5  sm:mx-0">
         <p className="text-xs sm:text-base" style={{color:"#999999"}}>Add Brokers To Manage Your Property</p>
         <button
           onClick={() => setIsModalOpen(true)}

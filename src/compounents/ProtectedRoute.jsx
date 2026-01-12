@@ -1,15 +1,18 @@
+import React from "react";
+import { useRecoilValue } from "recoil";
+import { authAtom } from "../state/authState";
 import { Navigate } from "react-router-dom";
 
 const ProtectedRoute = ({ children }) => {
-  const token = localStorage.getItem("token");
+  const auth = useRecoilValue(authAtom);
 
-  if (!token) {
-    // If no token, redirect to login
-    return <Navigate to="/" replace />;
+  
+
+  if (!auth.token) {
+    return <Navigate to="/" replace />
   }
 
-  // If token exists, allow access
-  return children;
+  return children; 
 };
 
 export default ProtectedRoute;

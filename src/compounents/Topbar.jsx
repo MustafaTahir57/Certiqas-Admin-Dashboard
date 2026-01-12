@@ -1,11 +1,21 @@
 import { HiMenu } from "react-icons/hi";
 import { useNavigate } from "react-router-dom";
+import { authAtom } from "../state/authState";
+import { useRecoilValue } from "recoil";
+import { useSetRecoilState } from "recoil";
 
 
 export default function Topbar({ setOpen }) {
   const navigate = useNavigate()
+  const auth = useRecoilValue(authAtom)
+  const setAuth = useSetRecoilState(authAtom);
+  const name = auth?.user?.name
   const handleLogout = () => {
-    localStorage.removeItem("token");
+    setAuth({
+      token: null,
+      role: null,
+      user: null,
+    });
     navigate("/");
   };
   return (
@@ -18,9 +28,9 @@ export default function Topbar({ setOpen }) {
       </button>
       <div className="flex justify-between items-center">
         <div className="">
-          <h2 className=" font-semibold fss" >Welcome back, John</h2>
+          <h2 className=" font-semibold fss" >Welcome back, {name ?? "Mahi"}</h2>
           <p className="textsm text-gray-400">
-            Measure your advertising ROI and report website traffic.
+          Manage all property listings, approvals, developers, brokers, and blockchain certificates
           </p></div>
 
 

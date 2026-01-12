@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 
 export default function AddProperty() {
   const [propertyImage, setPropertyImage] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
   const [propertyDocument, setPropertyDocument] = useState(null);
 
   const handleImageUpload = (e) => {
@@ -16,6 +17,7 @@ export default function AddProperty() {
         return;
       }
       setPropertyImage(file);
+      setImagePreview(URL.createObjectURL(file));
       toast.success("Image uploaded successfully");
     }
   };
@@ -56,27 +58,45 @@ export default function AddProperty() {
 
       {/* Upload box */}
       <div
-        className="border-2 bg-[#191919] border-dashed border-gray-600 p-10 rounded-xl flex flex-col items-center justify-center text-center"
+        className="border-2 bg-[#191919] border-dashed border-gray-600 p-10 rounded-xl flex flex-col items-center justify-center text-center overflow-hidden"
         style={{ minHeight: "411px", padding: "0px 64px" }}
       >
-        <div className="text-6xl mb-4">
-          <img src={upload} alt="" />
-        </div>
-        {propertyImage && (
-          <p className="text-[#05C168] mb-2">✓ {propertyImage.name}</p>
+        {imagePreview ? (
+          <div className="relative w-full h-full flex flex-col items-center">
+            <img
+              src={imagePreview}
+              alt="Property preview"
+              className="max-h-72 max-w-full object-contain rounded-lg mb-4"
+            />
+            <p className="text-[#05C168] text-sm mb-2">✓ {propertyImage?.name}</p>
+            <button
+              onClick={() => document.getElementById("imageInput").click()}
+              className="px-6 py-2 border border-gray-500 rounded-md hover:bg-gray-700 transition"
+            >
+              Change Image
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="text-6xl mb-4">
+              <img src={upload} alt="" />
+            </div>
+            <button
+              onClick={() => document.getElementById("imageInput").click()}
+              className="px-6 py-2 mt-5 border border-gray-500 rounded-md hover:bg-gray-700 transition"
+            >
+              Upload Property Images
+            </button>
+          </>
         )}
-        <button
-          onClick={() => document.getElementById("imageInput").click()}
-          className="px-6 py-2 mt-5 border border-gray-500 rounded-md hover:bg-gray-700 transition"
-        >
-          Upload Image
-        </button>
-      </div>
+        </div>
 
       {/* Form */}
       <AddPropertyForm
         propertyImage={propertyImage}
         propertyDocument={propertyDocument}
+        setPropertyImage={setPropertyImage} // pass the setter
+        setPropertyDocument={setPropertyDocument}
       />
     </DashboardLayout>
   );
